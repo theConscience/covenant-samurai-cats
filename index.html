@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./shrine.css">
+    <title>Covenant Fighters · Святилище Эха</title>
+  <script type="module" crossorigin src="./assets/index-hhaUWrxm.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-YP0FEG5d.js">
+  <link rel="modulepreload" crossorigin href="./assets/phaser-DCPYgxFc.js">
+  <link rel="modulepreload" crossorigin href="./assets/TechniqueIcon-DsmDqvpG.js">
+</head>
+
+<body>
+  <div id="app">
+    <div id="game-container"></div>
+
+    <aside id="debug-panel">
+      <div id="debug-controls">
+        <div class="debug-control" id="track-control">
+          <label for="paw-lifetime">Следы лап · <output id="paw-seconds">30 с</output></label>
+          <input id="paw-lifetime" type="range" min="0" max="30" step="1" value="30">
+        </div>
+        <div class="debug-control">
+          <label for="time-scale">Time scale: <output id="time-scale-value">1.0x</output></label>
+          <input id="time-scale" type="range" min="0.2" max="3" step="0.1" value="1">
+        </div>
+
+        <div class="debug-control">
+          <label for="world-tick-ms">World tick: <output id="world-tick-ms-value">50ms</output></label>
+          <input id="world-tick-ms" type="range" min="10" max="200" step="10" value="50">
+        </div>
+
+        <div class="debug-control">
+          <label for="movement-step-ms">Movement step: <output id="movement-step-ms-value">250ms</output></label>
+          <input id="movement-step-ms" type="range" min="50" max="700" step="25" value="250">
+        </div>
+
+        <div class="debug-control">
+          <label for="turn-duration-ms">Turn duration: <output id="turn-duration-ms-value">180ms</output></label>
+          <input id="turn-duration-ms" type="range" min="0" max="700" step="10" value="180">
+        </div>
+
+        <div class="debug-control">
+          <label for="combat-cycle-ms">Combat cycle: <output id="combat-cycle-ms-value">800ms</output></label>
+          <input id="combat-cycle-ms" type="range" min="300" max="2000" step="50" value="800">
+        </div>
+
+        <div class="debug-control">
+          <label for="lock-before-beat-ms">Lock before beat: <output id="lock-before-beat-ms-value">150ms</output></label>
+          <input id="lock-before-beat-ms" type="range" min="0" max="500" step="10" value="150">
+        </div>
+
+        <div class="debug-control">
+          <label for="perfect-before-beat-ms">Perfect before beat: <output id="perfect-before-beat-ms-value">220ms</output></label>
+          <input id="perfect-before-beat-ms" type="range" min="0" max="700" step="10" value="220">
+        </div>
+
+        <div class="debug-control">
+          <label for="late-after-beat-ms">Late after beat: <output id="late-after-beat-ms-value">120ms</output></label>
+          <input id="late-after-beat-ms" type="range" min="0" max="500" step="10" value="120">
+        </div>
+
+        <button id="reset-debug-tuning" type="button">Reset tuning</button>
+      </div>
+
+      <pre id="debug-output"></pre>
+    </aside>
+  </div>
+
+  <div id="shrine" hidden>
+    <div class="vitals" id="self" hidden>
+      <span class="portrait"></span><div class="ribbon">
+        <div><strong>Сиро</strong><output></output></div><i></i>
+      </div>
+    </div>
+    <div class="vitals" id="rival" hidden>
+      <span class="portrait"></span><div class="ribbon">
+        <div><strong>Куро</strong><output></output></div><i></i>
+      </div>
+    </div>
+    <aside id="garden-panel" class="roam" aria-label="Поход">
+      <button id="panel-toggle" aria-expanded="true" aria-controls="panel-body" title="Панель героя" aria-label="Панель героя">
+        <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <div id="panel-body">
+        <div id="mini-frame">
+          <svg id="mini-map" viewBox="-126 -66 252 132" aria-label="Миникарта" role="img">
+            <title>Зажми ЛКМ и веди по карте, чтобы двигать камеру</title>
+            <path d="M0 -60 120 0 0 60 -120 0Z" fill="#091319" stroke="#a0895c" stroke-width="1.5"/>
+            <path d="M-80 -20 40 40M-40 -40 80 20M-80 20 40 -40M-40 40 80 -20" stroke="#bfa773" opacity=".22" stroke-dasharray="3 4"/>
+            <g id="mini-terrain"></g>
+            <clipPath id="mini-border"><path d="M0 -60 120 0 0 60 -120 0Z"/></clipPath>
+            <rect id="mini-view" vector-effect="non-scaling-stroke" clip-path="url(#mini-border)" fill="#ffefbd" fill-opacity=".08" stroke="#fff1bc" stroke-width="1.4"/>
+            <g id="mini-actors"></g>
+          </svg>
+          <button type="button" id="mini-zoom" aria-label="Приблизить миникарту" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg></button>
+          <button type="button" id="mini-home" aria-label="Вернуть камеру к герою" title="К герою"><svg viewBox="0 0 24 24"><path d="M2 12h5m10 0h5M12 2v5m0 10v5"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1"/></svg></button>
+        </div>
+        <div id="orders" role="group" aria-label="Команды героя"></div>
+        <div id="fencing" role="group" aria-label="Боевая стойка">
+          <button type="button" data-stance="weapon" title="Сменить оружие">
+            <svg viewBox="0 0 24 24"><path d="M3 21 16 8m-5-3 8-3 3 3-3 8-3-5Z"/><path d="m6 15 3 3"/></svg>
+            <span>Меч</span><kbd data-key="weapon">U</kbd>
+          </button>
+          <button type="button" data-stance="level" title="Сменить высоту удара или защиты. Во время подготовки — финт">
+            <svg viewBox="0 0 24 24"><path d="M4 13 12 5l8 8m-14 5 6-6 6 6"/></svg>
+            <span>Верх</span><kbd data-key="level">Y</kbd>
+          </button>
+          <button type="button" data-stance="guard" title="Прикрыть выбранную высоту перед собой">
+            <svg viewBox="0 0 24 24"><path d="M12 2 3 6c0 11 4 13 9 16 5-3 9-5 9-16Z M12 6v11"/></svg>
+            <span>Защита</span><kbd data-key="guard">G</kbd>
+          </button>
+          <small>Shift + шаг · скачок</small>
+        </div>
+      </div>
+    </aside>
+    <div id="finisher">
+      <header><div id="round"></div><div id="clock"></div></header>
+      <div id="choices"><div id="duel_a-clash"></div><div id="duel_b-clash"></div></div>
+    </div>
+    <div id="place"><span>Святилище Эха</span></div>
+    <div id="corner-key" class="roam" hidden>
+      <span><i></i>Прямой угол</span><span><i></i>Можно срезать</span><span><i></i>Стена</span>
+    </div>
+    <div id="trail" class="roam"><b data-key="steps">WASD</b> · шаги　 <span><b data-key="focus">R</b> · фокус</span><strong><b data-key="focus">R</b> · снять　 Shift + <b data-key="focus">R</b> · сменить цель</strong>　 <b data-key="home">Home</b> · к герою</div>
+    <nav id="tools" aria-label="Режим и вид">
+      <a id="change-mode" href="?mode=duel">
+        <svg viewBox="0 0 24 24"><path d="M4 20 20 4l1-1-.7 4L9 18M5 14l5 5M3 19l2 2M4 4l5 5m5 5 6 6M3 3l1 4 4 4m6 8 5-5m0 7 2-2"/></svg><span>Дуэль</span>
+      </a>
+      <a class="duel" id="duel-wide" href="?mode=duel&amp;arena=wide">Арена 7×7</a>
+      <select class="duel" id="duel-line" aria-label="Направление дуэли" title="Направление дорожки · начать заново">
+        <option value="diagonal">↘ По диагонали</option>
+        <option value="antidiagonal">↗ По диагонали</option>
+        <option value="horizontal">↔ Горизонталь</option>
+        <option value="vertical">↕ Вертикаль</option>
+      </select>
+      <a class="duel" id="duel-fencing" href="?mode=duel&amp;fencing=1">Фехтование</a>
+      <button id="open-pack" type="button" aria-label="Инвентарь" aria-controls="satchel" aria-expanded="false" title="Инвентарь"><svg viewBox="0 0 24 24"><path d="M8 3h8l-2 5c8 7 9 13-2 13S2 15 10 8L8 3zm0 5h8"/><path d="m12 12 2 3-2 2-2-2z"/></svg></button>
+      <a id="open-library" target="_blank" rel="noopener" href="./guide.html" aria-label="Справочник игры и галереи" title="Справочник игры и галереи"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M6 9h2m-2 4h2m8-4h2m-2 4h2"/></svg></a>
+      <button id="bases-toggle" aria-pressed="false" title="Только основания · Ё" aria-label="Только основания объектов" aria-keyshortcuts="`"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></button>
+      <button id="grid-toggle" aria-pressed="false" title="Показать сетку" aria-label="Сетка"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/></svg></button>
+      <button id="overview" aria-pressed="false" title="Вся карта · колесо меняет масштаб" aria-label="Обзор карты"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><path d="m8 12 4-4 4 4-4 4z"/></svg></button>
+      <button id="keys-toggle" title="Назначить клавиши" aria-label="Назначить клавиши" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.5m3 0H9m3 0h.5m3 0h.5m3 0h.1M5 12h.5m3 0H9m3 0h.5m3 0h.5m3 0h.1M8 15h8"/></svg></button>
+      <button id="tuning" aria-pressed="false" title="Настройки симуляции" aria-label="Отладка"><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></button>
+      <details id="guide"><summary aria-label="Управление" title="Управление">?</summary>
+        <div><b>Управление</b>
+          <p class="roam">Мышь задаёт взгляд вне фокуса. В фокусе кот смотрит на врага до приказа идти по земле или снятия фокуса. <span data-key="steps">WASD</span> — шаги относительно взгляда, <span data-key="back">S</span> — медленный отход. <span data-key="focus">R</span> — фокус на ближайшем враге, Shift + <span data-key="focus">R</span> — следующий видимый враг, <span data-key="left">A</span> и <span data-key="right">D</span> — обход по дуге.</p>
+          <p class="roam">Дважды нажми направление или удерживай Shift при шаге. Вперёд, назад и вбок — скачок на две клетки. По диагонали — перекат. Одна стрелка на клетке — шаг, две — прыжок или перекат. У стены манёвр прерывается.</p>
+          <p class="roam"><b data-key="weapon">U</b> меняет меч и копьё. <b data-key="A">Z</b> и ЛКМ по клетке или бойцу — подойти по красным следам и ударить. Выбранного союзника можно ударить один раз. Жёлтый контур показывает подготовку, заливка фиксирует удар. Красные клетки угрожают герою.</p>
+          <p class="roam"><b data-key="level">Y</b> меняет высоту удара и защиты. В подготовке это финт с новой затратой времени. <b data-key="guard">G</b> закрывает передний сектор на 0,4 с. Сзади блок не работает. После блока оружие атакующего готовится на 0,15 с позже. Скрещённые клинки справа от здоровья означают бой. Кольцо вокруг них показывает задержку.</p>
+          <p class="roam">Подведи мышь к краю экрана или веди по миникарте с зажатой ЛКМ. <span data-key="home">Home</span> возвращает к герою. Зелёная галочка — свободно, янтарная стрелка — нужен обход, крест — занято.</p>
+          <p class="roam">ЛКМ по земле — идти по следам. ЛКМ по врагу — атаковать. Щит курсора означает удержание позиции, красная метка — остановку. Выбери приём на панели и укажи цель. ПКМ или Esc — отмена.</p>
+          <p class="duel arena-guide">Сиро · WASD, левый Shift, пробел — удар, E — блок, C — высота, 6 — оружие. Z себе, X на цель.<br>Куро · стрелки, правый Shift, J — удар, K — блок, M — высота, H — оружие. \ себе, ] на цель.</p>
+          <p class="duel arena-guide">Шаги относительно соперника. Вбок — обход по дуге. Свой Shift или два нажатия — скачок, по диагонали — перекат. Бирюзовые клетки для Сиро, янтарные для Куро. Одна стрелка — шаг, две — скачок или перекат. В подготовке ручного удара до фиксации C или M делает финт с новой подготовкой.</p>
+          <p class="duel lane-guide">Сиро · A — дистанция, Z — на себя, X — на соперника.<br>Куро · ; — дистанция, \ — на себя, ] — на соперника.</p>
+          <p class="duel lane-guide">На дорожке нет финтов. «Фехтование» запускает новую дуэль со стойками. Сначала сблизьтесь. «Удар» готовит ручную атаку.</p>
+          <p class="duel">«Стена перед целью» → на себя. Сиро нажимает F, затем Z. Куро нажимает [, затем &#92;. Нужна свободная клетка прямо перед котом. На противника стена ставится по прежним правилам.</p>
+          <p class="duel">Блок на 0,4 с защищает спереди на выбранной высоте. После успешной защиты атакующий теряет 0,15 с готовности оружия.</p>
+          <p class="duel">ПКМ по ячейке меняет приём или клавишу. ПКМ по стойке открывает её настройку. Для переназначения движения и целей открой клавиатуру вверху. Указаны стартовые клавиши.</p>
+          <p>ПКМ по ячейке → «Огненный шар» или «Ядовитый туман». В саду выбери клетку мышью. Из подсвеченного квадрата 2×2 можно уйти до попадания шара (36 HP). Туман 3×3 снимает 1 HP каждые 150 мс в течение 6 секунд. Огонь взрывает задетую часть тумана (+12 HP урона).</p>
+          <p class="duel">Прицел шара и тумана появляется на видимом враге и остаётся на выбранной клетке. Если врага не видно, прицел появится на тебе. На дорожке двигай прицел Сиро клавишами A и D, Куро — ← и →. На арене используй WASD и стрелки по осям сетки. Сиро подтверждает Z, отменяет X. Куро подтверждает &#92;, отменяет ]. Если ты скрыт, прицел стартует на твоей исходной клетке и показывает только кольцо.</p>
+          <p>«Дымовая бомбочка» в инвентаре сада или через ПКМ по ячейке. Прицел как у шара. Три на игрока, бросок до 5 клеток. Дым скрывает квадрат 5×5 на 5 с. Внутри видишь только себя, можно выйти.</p>
+          <p>Тьма на 8 с накрывает выбранную клетку и четыре соседние по стороне. Внутри облака обзор меньше на 4 клетки. Выход сразу возвращает обзор.</p>
+          <p><span data-key="bases">Ё / `</span> или кнопка со слоями — скрыть предметы и показать занятые клетки. Красный ромб и серая стена закрывают угол. Между таким углом и золотой меткой или бойцом можно пройти по диагонали. Встать на занятое основание нельзя.</p>
+          <p>Мешок вверху открывает инвентарь. В саду выбери зелье для лечения или свиток для прицеливания. Нажми на добычу на земле, чтобы подойти и забрать вещи. В дуэли доступен только просмотр. Книга открывает справочник.</p>
+          <p class="roam">«+» добавляет ячейку. ПКМ по приёму — заменить его или удалить дополнительную ячейку.</p>
+          <p>За каждым котом, даже невидимым, остаются тёмные следы. Длительность от 0 до 30 с регулируется вверху в настройках симуляции. Золотые следы показывают маршрут.</p>
+          <p>Кнопка с решёткой включает сетку. Голубые волны в подсказке стены огня показывают воду, где огонь погаснет. Колесо мыши — масштаб. Ctrl + клик по приёму — сменить клавишу.</p>
+          <button type="button" id="reset-bindings">Сбросить клавиши</button>
+        </div>
+      </details>
+    </nav>
+    <aside id="satchel" aria-label="Инвентарь и добыча" hidden>
+      <header><span>Инвентарь</span><button aria-label="Закрыть инвентарь" type="button">×</button></header>
+      <div id="pack-list"></div>
+    </aside>
+    <output id="drop-note" hidden></output>
+  </div>
+</body>
+</html>
