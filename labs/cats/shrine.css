@@ -503,3 +503,8 @@
 
 body:not(.shrine) #track-control {display:none}
 #paw-lifetime { accent-color:#e5b474 }
+
+.shrine .duel-targets {display:flex;gap:6px;justify-content:center;margin:3px 0 6px}
+.shrine .duel-targets button {flex:1;cursor:pointer;padding:4px 2px;color:#d9eee8;border:1px solid #487e7d;border-radius:5px;background:#16343b;font:600 clamp(11px,1vw,14px) Georgia,serif}
+.shrine .duel-targets button[data-target=opponent] {color:#ffdfbd;border-color:#976844;background:#422923}
+.shrine .duel-targets button:hover {filter:brightness(1.35)}
