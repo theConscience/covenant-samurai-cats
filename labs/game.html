@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css">
+    <title>Phaser - Template</title>
+  <script type="module" crossorigin src="./assets/index-DtjK7hFA.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/phaser-CbUfGswJ.js">
+</head>
+
+<body>
+  <div id="app">
+    <div id="game-container"></div>
+
+    <aside id="debug-panel">
+      <div id="debug-controls">
+        <div class="debug-control">
+          <label for="time-scale">Time scale: <output id="time-scale-value">1.0x</output></label>
+          <input id="time-scale" type="range" min="0.2" max="3" step="0.1" value="1">
+        </div>
+
+        <div class="debug-control">
+          <label for="world-tick-ms">World tick: <output id="world-tick-ms-value">50ms</output></label>
+          <input id="world-tick-ms" type="range" min="10" max="200" step="10" value="50">
+        </div>
+
+        <div class="debug-control">
+          <label for="movement-step-ms">Movement step: <output id="movement-step-ms-value">250ms</output></label>
+          <input id="movement-step-ms" type="range" min="50" max="700" step="25" value="250">
+        </div>
+
+        <div class="debug-control">
+          <label for="turn-duration-ms">Turn duration: <output id="turn-duration-ms-value">180ms</output></label>
+          <input id="turn-duration-ms" type="range" min="0" max="700" step="10" value="180">
+        </div>
+
+        <div class="debug-control">
+          <label for="combat-cycle-ms">Combat cycle: <output id="combat-cycle-ms-value">800ms</output></label>
+          <input id="combat-cycle-ms" type="range" min="300" max="2000" step="50" value="800">
+        </div>
+
+        <div class="debug-control">
+          <label for="lock-before-beat-ms">Lock before beat: <output id="lock-before-beat-ms-value">150ms</output></label>
+          <input id="lock-before-beat-ms" type="range" min="0" max="500" step="10" value="150">
+        </div>
+
+        <div class="debug-control">
+          <label for="perfect-before-beat-ms">Perfect before beat: <output id="perfect-before-beat-ms-value">220ms</output></label>
+          <input id="perfect-before-beat-ms" type="range" min="0" max="700" step="10" value="220">
+        </div>
+
+        <div class="debug-control">
+          <label for="late-after-beat-ms">Late after beat: <output id="late-after-beat-ms-value">120ms</output></label>
+          <input id="late-after-beat-ms" type="range" min="0" max="500" step="10" value="120">
+        </div>
+
+        <button id="reset-debug-tuning" type="button">Reset tuning</button>
+      </div>
+
+      <pre id="debug-output"></pre>
+    </aside>
+  </div>
+
+</body>
+</html>

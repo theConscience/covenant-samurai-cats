@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ритм дуэли · Covenant Fighters</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="../assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
+    <script type="module" crossorigin src="../assets/skin-Cn-qh5k2.js"></script>
+    <script type="module" crossorigin src="../assets/spells-C5gmFZX-.js"></script>
+    <script type="module" crossorigin src="../assets/CueRegistry-C5CIePxV.js"></script>
+    <script type="module" crossorigin src="../assets/main-CPrEtt8W.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/skin-DbvN57JO.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg
+          width="40"
+          height="48"
+          viewBox="0 0 42 48"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <path d="M21 2 39 12V28L21 45 3 28V12Z M6 16l15 19 15-19 M10 24H32" />
+          <path fill="currentColor" d="M21 6l3 6-3 15-3-15zM20 25h2v12h-2Z" />
+        </svg>
+        <div class="wordmark">Covenant Fighters<small>Лаборатория ритма · 2.0</small></div>
+        <div class="spacer"></div>
+        <a class="versions" id="skin"></a><a class="versions" href="../rhythm-hub/">Все стенды</a>
+        <button id="hint" aria-pressed="false" title="Ориентир по последнему публичному ритму">
+          ♢ Доли выкл.
+        </button>
+        <button id="audio" aria-pressed="true">♪ Звук вкл.</button>
+        <button id="guideBtn" aria-label="Как играть">?</button>
+      </header>
+      <div id="bench">
+        <div class="switch"><button id="static">На месте</button><button id="line">На линии</button></div>
+        <label class="speed"
+          >Скорость <input id="speed" type="range" min="25" max="300" step="25" value="100" /><output
+            id="rate"
+            >×1</output
+          ></label
+        >
+        <button id="tune" aria-expanded="false">☷ Настроить бой</button>
+      </div>
+      <section id="sliders" hidden></section>
+      <nav id="modes" aria-label="Ритм боя"></nav>
+      <section id="arena" aria-label="Арена">
+        <canvas width="1120" height="376" aria-label="Два рыцаря на каменном мосту"></canvas>
+        <div id="hud"></div>
+        <div id="clock"></div>
+        <div id="banner"></div>
+        <div id="progress"></div>
+      </section>
+      <section class="bar">
+        <button class="primary" id="start">▶ Играть</button>
+        <button id="restart">↻ Заново</button>
+        <button id="swap">⇄ Сменить стороны</button>
+        <button id="repeat" title="Тот же сценарий, те же броски при тех же действиях">
+          Те же условия
+        </button>
+        <button id="review">Разбор ↓</button><button id="leave" hidden>Выйти из боя</button>
+      </section>
+      <section id="stepper" hidden class="bar">
+        <strong id="stepTime"></strong><button id="to900">До 900</button><button id="to1200">До 1200</button
+        ><button id="tick">+50 мс →</button><button id="resolve">До конца</button>
+      </section>
+      <div id="keys"></div>
+      <div id="deck" hidden></div>
+      <section id="settings">
+        <label
+          >Раунд<select id="scenario">
+            <option value="practice">Учебный бой · 8 с</option>
+            <option value="habit">Привычка и подмена</option>
+            <option value="learn">Обмани соперника</option>
+            <option value="drill">Пауза по шагам</option>
+            <optgroup label="Свободная дуэль">
+              <option value="free">Дуэль · 24 с</option>
+              <option value="minute">Дуэль · 1 мин</option>
+              <option value="five">Дуэль · 5 мин</option>
+            </optgroup>
+          </select></label
+        >
+        <label
+          >Соперник<select id="opponent">
+            <option value="bot">Бот · тактик</option>
+            <option value="basic">Бот · новичок</option>
+            <option value="expert">Бот · мастер</option>
+            <option value="human">Второй игрок</option>
+          </select></label
+        >
+        <label
+          >Моя сторона<select id="player">
+            <option>A</option>
+            <option>B</option>
+          </select></label
+        >
+        <label id="supplyLabel" hidden
+          >Запас на бой<select id="supply">
+            <option value="extended">2500 HP · 20 + 20</option>
+            <option value="classic">500 HP · 4 + 4</option>
+          </select></label
+        ><label id="entryLabel"
+          >Вступление<select id="entry">
+            <option value="auto">Вместе</option>
+            <option value="manual">Вручную</option>
+          </select></label
+        >
+        <label id="firstLabel" hidden
+          >Первый удар<select id="first">
+            <option>A</option>
+            <option>B</option>
+          </select></label
+        >
+        <label id="guessLabel" hidden
+          >Мой прогноз<select id="guess">
+            <option value="">Без прогноза</option>
+            <option value="bless2">После двух ударов</option>
+            <option value="bless3">После трёх</option>
+            <option value="sword">Только меч</option>
+          </select></label
+        >
+        <label
+          >Расходники<select id="ammo">
+            <option value="standard">Стандарт</option>
+            <option value="custom">Свой запас</option>
+            <option value="endless">Бесконечные</option>
+          </select></label
+        >
+        <button id="newSeries">Новая серия</button>
+      </section>
+      <p id="info"></p>
+      <section class="panel" id="report" hidden>
+        <div class="bar">
+          <h2 id="outcome"></h2>
+          <button id="download">Скачать JSON ↓</button>
+        </div>
+        <p id="verdict"></p>
+        <details id="reasoning" hidden>
+          <summary>Решения соперника</summary>
+          <div id="decisions" class="scroll"></div>
+        </details>
+        <div id="trackNav" class="bar" hidden>
+          <button id="backPage">← Раньше</button><span id="segment"></span
+          ><button id="nextPage">Позже →</button>
+        </div>
+        <div id="tracks"></div>
+        <div class="bar playhead">
+          <button id="prev">−50</button><button id="watch">▶ ×¼</button
+          ><input id="seek" type="range" min="0" step="50" aria-label="Время повтора" /><button id="next">
+            +50</button
+          ><output id="time"></output>
+        </div>
+        <div id="moment"></div>
+        <p id="detail"></p>
+        <details open>
+          <summary>Цена решения</summary>
+          <div id="compare"></div>
+        </details>
+        <details>
+          <summary>Журнал действий</summary>
+          <div id="log" class="scroll"></div>
+        </details>
+        <div class="bar">
+          <div id="ratings" class="bar"></div>
+          <label><input id="again" type="checkbox" /> Хочу реванш</label>
+          <input
+            id="note"
+            placeholder="Что решило этот размен?"
+            maxlength="150"
+            aria-label="Фраза о размене"
+          />
+          <label
+            >Хочу ещё<select id="rating">
+              <option>—</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+            </select></label
+          >
+        </div>
+      </section>
+      <section class="panel" id="history" hidden>
+        <h2>Сравнение раундов</h2>
+        <p>
+          Оценки по пяти шкалам идут отдельно. Звёздочка означает, что пауза, пошаговый режим или задержка
+          кадров помешали измерить реакцию.
+        </p>
+        <div class="scroll" id="results"></div>
+      </section>
+      <footer>Клавиатура · Пробел для старта и паузы · Данные остаются в этой вкладке</footer>
+    </main>
+    <dialog id="guide">
+      <form method="dialog"><button style="float: right">Закрыть</button></form>
+      <h2>Как играть</h2>
+      <p>
+        Оставь первый бой без команд. Посмотри, когда рыцарь поднимает меч и как меняется урон. Цель —
+        потерять меньше здоровья за раунд.
+      </p>
+      <p>
+        Меч бьёт сам. Благословение даёт максимум урона мечом, проклятие соперника снижает его удар до
+        минимума. Каждое заклинание заменяет удар. У каждого по четыре свитка каждого вида. В пятиминутном
+        бою можно выбрать по двадцать и 2500 HP обоим. Дуэль завершается по времени или при гибели рыцаря.
+        Противоположные знаки гасят друг друга.
+      </p>
+      <p>
+        Бот-тактик следит за видимыми усилениями, тратит свитки с учётом времени до конца и запоминает,
+        через сколько ударов ты снова благословляешься. После боя нажми «Решения соперника». Для выхода из
+        длинного боя нажми паузу.
+      </p>
+      <p>
+        Выбери «Привычка и подмена». Присмотрись к двум первым боям. В третьем попробуй проклясть противника
+        заранее или дождись розового кольца. В разборе нажми на событие, сравни цену отказа от удара и
+        сыграй тот же эпизод с другим ритмом.
+      </p>
+      <p>
+        На линии A и ; включают сближение или отступление домой. Обычный удар происходит автоматически в
+        упор. Стоп прерывает маршрут. Нажми на плиту моста, чтобы идти. Кнопки «Телепорт», «Камень», «Огонь»
+        включают выбор клетки. Для прицела с клавиатуры у A клавиши 6 и T / F / G, у B клавиши / и P / [ /
+        L. Нажми 6 или /, чтобы передвинуть метку, затем нужное заклинание. Без метки действуют обычные
+        быстрые команды дуэли. Esc сбрасывает прицел.
+      </p>
+      <p>
+        Удерживай Z / X у A или &#92; / ] у B для выбора себя или противника перед заклинанием на персонажа.
+        На общем экране невидимый боец остаётся полупрозрачным, заклинание по нему недоступно. Видимость для
+        бота рассчитывается отдельно.
+      </p>
+      <p>
+        VI · Счётчики. Подготовка и восстановление зависят от параметров в настройках. Восстановление
+        учитывает вес, реакцию и случайный разброс. Каждый этап округляется вверх к 50 мс. «Доли» здесь
+        показывают приблизительный ориентир.
+      </p>
+      <p>
+        Короткая пауза сдвигает свободную долю на четверть цикла, длинная на половину. В I и II обе отнимают
+        полный цикл. Удержание задерживает действие дальше. Пауза не отменяет заклинание. Во время удержания
+        свитки недоступны.
+      </p>
+      <p>
+        «Доли» показывают ориентир по публичным действиям. Перенос станет заметен только после действия. В
+        III, V и VI можно выбрать ручное вступление. В упражнении по шагам стрелка вправо продвигает бой на
+        один тик.
+      </p>
+      <p>
+        «Заново» и «Те же условия» повторяют расклад. «Играть» после боя создаёт свежий раунд. При игре
+        вдвоём соперник может слышать физические нажатия.
+      </p>
+    </dialog>
+    <dialog id="pick">
+      <form method="dialog"><button style="float: right">Закрыть</button></form>
+      <h2>Те же условия</h2>
+      <p>Сохраняются стороны, броски и выбор бота. Ручной вход сравнивается только в III, V и VI.</p>
+      <div id="choices"></div>
+    </dialog>
+  </body>
+</html>

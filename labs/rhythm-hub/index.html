@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Covenant · Стенды</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: radial-gradient(ellipse at 70% 0%, #183943, #101e27 42%, #080e13 90%);
+        min-height: 100vh;
+        margin: 0;
+        color: #ebeee9;
+        font: 16px/1.5 system-ui;
+      }
+      main {
+        width: min(960px, 92%);
+        margin: auto;
+        padding: 7vh 0;
+      }
+      small,
+      b {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #7fd9db;
+      }
+      h1 {
+        font: normal clamp(32px, 5vw, 55px) Georgia;
+        color: #f5deb8;
+        margin: 14px 0;
+      }
+      p {
+        color: #b4c6cf;
+        margin: 6px 0 24px;
+      }
+      section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(345px, 100%), 1fr));
+        gap: 18px;
+      }
+      article {
+        border: 1px solid #49565a;
+        border-radius: 8px;
+        padding: 22px;
+        background: #0d1922de;
+      }
+      h2 {
+        font: normal 26px Georgia;
+        margin: 9px 0;
+        color: #f6e1ba;
+      }
+      a {
+        display: inline-block;
+        font-size: 15px;
+        text-decoration: none;
+        padding: 9px 16px;
+        margin: 0 10px 6px 0;
+        color: #f0d7a4;
+        border: 1px solid #85704b;
+        border-radius: 5px;
+      }
+      a:hover {
+        background: #e8c789;
+        color: #102129;
+      }
+      footer {
+        margin-top: 24px;
+      }
+      footer a {
+        color: #a6c4ca;
+        border-color: #485960;
+      }
+      article {
+        position: relative;
+        overflow: hidden;
+      }
+      canvas {
+        position: absolute;
+        right: 5px;
+        bottom: 5px;
+        width: 125px;
+        height: 135px;
+        pointer-events: none;
+        filter: drop-shadow(0 3px 4px #000a);
+      }
+      article p {
+        max-width: 78%;
+      }
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      @media (max-width: 470px) {
+        canvas {
+          width: 90px;
+          height: 97px;
+        }
+      }
+      @media (max-width: 380px) {
+        canvas {
+          display: none;
+        }
+        article p {
+          max-width: 100%;
+        }
+      }
+    .free {display:flex;align-items:center;justify-content:space-between;overflow:hidden;padding:0;margin:0 0 16px;border:1px solid #86724f;
+         background:linear-gradient(112deg,#183537,#0d1822);border-radius:12px}
+        .free div{padding:18px 24px}
+        .free strong{display:block;color:#f5deb8;font:normal 30px Georgia;margin:5px 0}
+        .free span{display:block;color:#c3d6d5}
+        .free img{width:44%;max-height:206px;object-fit:cover;mask-image:linear-gradient(90deg,transparent,#000 22%)}
+        .free:hover{background:#234141;border-color:#ffc074}
+        @media(max-width:680px){.free img{display:none}.free strong{font-size:23px}}
+      .featured {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:16px}
+      .featured div {padding:22px;border-radius:12px;border:1px solid #546462;background:linear-gradient(115deg,#203b41,#0d1922)}
+      .featured div+div {background:linear-gradient(115deg,#362d36,#101d28)}
+      .featured div p {min-height:48px;margin-bottom:16px}
+      .featured a {padding:9px 13px}
+      .archive {margin:36px 0 16px}
+    </style>
+    <script type="module" crossorigin src="../assets/index-Bwa017h0.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-B5Qt9EMX.js">
+  </head>
+  <body>
+    <main>
+      <small>✦　Covenant Fighters　 /　 Playtest</small>
+      <h1>Лаборатория ритма</h1>
+      <p>
+        Выбери бой с ботом или сыграй вдвоём за одной клавиатурой. Для игры нужны мышь и клавиатура.
+      </p>
+      <a class="free" href="../cats/?trainer=wide&amp;opponent=medium">
+        <div><b>Арена 7×7　/　Бот и два игрока</b>
+          <strong>Арена с ботом　↗</strong>
+          <span>Шесть ритмов, меч и копьё, блоки, финты и перекаты.<br>Выбери сложность в меню ритма. Esc начинает бой.</span>
+        </div><img src="../assets/arena-Cj6hLf20.jpg" alt="Сиро и Куро перед боем на арене" />
+      </a>
+      <div class="featured">
+        <div><b>Коты-самураи　/　Дорожка</b>
+          <h2>Дуэль с ботом</h2>
+          <p>Меняй дистанцию, стойку и оружие. Бот реагирует на замах, отступает и колдует.</p>
+          <a href="../cats/?trainer=line&amp;opponent=easy">Ученик</a><a href="../cats/?trainer=line&amp;opponent=medium">Боец</a><a href="../cats/?trainer=line&amp;opponent=hard">Мастер</a>
+        </div>
+        <div><b>Коты-самураи　/　Лаборатория</b>
+          <h2>Поединок у замка</h2>
+          <p>Выбери навык и укажи цель. Сравни шесть ритмов с ботом или вторым игроком.</p>
+          <a href="../cats/rhythm-cats/?combat=mixed">Всё</a><a href="../cats/rhythm-cats/?combat=fencing">Фехтование</a><a href="../cats/rhythm-cats/?combat=cast">Каст</a>
+        </div>
+      </div>
+      <footer>
+        <a href="../cats/">Сад</a><a href="../cats/?mode=duel&amp;fencing=1&amp;lastStands=0">Линия вдвоём</a>
+        <a href="../cats/?mode=duel&amp;arena=wide&amp;lastStands=0">Арена вдвоём · подсветка</a>
+        <a href="../cats/?trainer=wide&amp;opponent=hard">Арена · мастер</a>
+      </footer>
+      <h2 class="archive">Предыдущие версии</h2>
+      <section>
+        <article>
+          <b>02　/　Коты-самураи</b>
+          <h2>Коты у замка · 02</h2>
+          <p>Шесть моделей боя. Спрайты и эффекты из графической ветки.</p>
+          <a href="../rhythm-cats/?arena=line">На линии</a><a href="../rhythm-cats/">На месте</a>
+        </article>
+        <article>
+          <b>02　/　Рыцари</b>
+          <h2>Дуэль на мосту</h2>
+          <p>Шесть моделей времени, настройка фаз, шаги, телепорты, стены и три уровня бота.</p>
+          <a href="../rhythm-lab/?arena=line">На линии</a><a href="../rhythm-lab/">На месте</a>
+        </article>
+        <article>
+          <b>1.1　/　Рыцари</b>
+          <h2>Длинные бои</h2>
+          <p>Пять моделей, тактический бот, дуэли на минуту и пять минут. Без перемещения.</p>
+          <a href="../rhythm-lab-classic/">Играть</a>
+        </article>
+        <article>
+          <b>01　/　Рыцари</b>
+          <h2>Первый эксперимент</h2>
+          <p>Короткие размены, привычка и подмена, разбор цены решения на двух дорожках.</p>
+          <a href="../rhythm-lab-original/">Играть</a>
+        </article>
+      </section>
+      <footer>
+        <a href="../free-arena/">Арена 03</a><a href="../samurai-cats/">Сад из ветки с котами</a
+        ><a href="../samurai-cats/?mode=duel&amp;lastStands=0">Дуэль из ветки с котами</a
+        ><a href="../game.html">Основная игра 022</a><a href="../game.html?mode=duel&amp;gap=5&amp;lastStands=0">Дуэль 022</a>
+      </footer>
+    </main>
+  </body>
+</html>
