@@ -68,7 +68,7 @@
   background:radial-gradient(ellipse at 50% 85%,#d08948,#622b26 70%);
   box-shadow:0 0 0 3px #241e19,0 0 0 4px #a8844d,inset 0 0 0 3px #39271e;
 }
-.portrait::before {content:"";position:absolute;inset:-1%;border-radius:50%;background:url('./assets/shrine/blades.webp') 12.1% .5% / 536% auto no-repeat}
+.portrait::before {content:"";position:absolute;inset:-1%;border-radius:50%;background:var(--duel-portraits) 12.1% .5% / 536% auto no-repeat}
 #rival .portrait::before {background-position:12.1% 70%}
 #rival .portrait {background:radial-gradient(ellipse at 50% 85%,#ffe4a0,#b94e24)}
 .ribbon {
@@ -274,7 +274,7 @@
 #panel-body .ribbon i {height:7px}
 #panel-body .portrait {width:calc(var(--side)*.33);overflow:hidden;background:radial-gradient(circle at 54% 36%,#fad484 6%,#ae5131 52%,#541e23 80%)}
 #panel-body .portrait::before {
-  inset:0;border-radius:0;background:url('./assets/shrine/turnblades.webp') 6.45% 0 / 830% auto no-repeat;
+  inset:0;border-radius:0;background:var(--portrait-sheet) 6.45% 0 / 830% auto no-repeat;
   transform-origin:50% 85%;animation:shiro-breathe 3.8s ease-in-out infinite;
 }
 #panel-body #self[data-look=left] .portrait::before,#panel-body #self[data-look=right] .portrait::before {background-position:29.3% 0}
