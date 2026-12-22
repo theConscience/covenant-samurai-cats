@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Святилище Эха · Две цели</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--sand:#f2d297;--mint:#94e6d3;--line:#36434a}
+body{margin:0 auto;width:min(1140px,94%);background:radial-gradient(ellipse at 68% 0,#1b3532,transparent 58%),#081116;color:#eee9db;font:15px/1.5 system-ui,sans-serif}
+header,nav,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin:22px 0 17px;justify-content:space-between}
+h1,h2{color:var(--sand);font:normal clamp(25px,3vw,34px) Georgia,serif;margin:0}
+h2{font-size:21px}
+small{font-size:11px;letter-spacing:.18em;color:#9badad;text-transform:uppercase}
+a{color:var(--mint);text-underline-offset:4px}header a+a{margin-left:18px}
+nav{gap:4px;margin-top:22px;border-bottom:1px solid #735836}
+button{color:#ffe7bd;background:none;padding:7px 10px;border:0;border-bottom:2px solid transparent;cursor:pointer;font:inherit}
+button:hover{background:#203439}button[aria-pressed=true]{color:white;border-color:#ffc781;background:#352a20}
+section{padding:14px 18px;background:#0e1c20d9;border:1px solid var(--line);border-radius:8px}
+.row{justify-content:space-between;gap:6px}
+#versions{font-size:14px}
+#listen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+#listen button{padding:9px 13px;border:1px solid #405155;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;gap:1px 12px;align-items:center;text-align:left;border-radius:4px}
+#listen button[aria-pressed=true]{border-color:var(--mint);background:#193433}
+#listen span{grid-row:1/3;grid-column:1;color:var(--mint);font-size:20px;min-width:1em}
+#listen em{color:#abbdbd;font:13px/1.4 system-ui;grid-row:2;grid-column:2}
+#listen svg{width:88px;height:30px;grid-row:1/3;grid-column:3;color:var(--mint)}
+#listen button:nth-child(2) svg{color:#ecc888}#listen button:nth-child(3) svg{color:#afbbca}
+#listen b{font-weight:550}
+figure{margin:12px 0}
+#frame{height:min(53vw,52vh,618px);display:block;background:radial-gradient(ellipse,#203236,#080f14)}
+img{display:block;width:100%;height:100%;object-fit:contain}
+figcaption{max-width:85ch;color:#efe6d5;margin-top:10px;min-height:3em}
+footer{padding:12px 0 22px;font-size:14px;color:#b6c8c8}
+footer a:last-child{margin-left:auto}
+@media(max-width:880px){#listen svg{display:none}#listen button{grid-template-columns:auto 1fr;padding:6px 9px}}
+@media(max-width:640px){header{margin:12px 0}button{padding:6px 9px}nav{gap:3px}#listen{grid-template-columns:1fr;gap:5px}#listen svg{display:block}section{padding:10px}#frame{height:55vw}}
+</style>
+<header><a href="../../../../rhythm-hub/">Все стенды</a>
+  <div><small>Covenant Fighters　/　Сад · 11</small><h1>Святилище Эха</h1></div>
+  <div><a href="../../../">Войти в сад</a><a href="../../../?spar=spear">Спарринг</a><a href="../../../?mode=duel">Дуэль</a></div>
+</header>
+<section aria-label="Сравнить шаги">
+  <div class="row"><h2>Четыре шага по каждой поверхности</h2>
+  <div id="versions"><button aria-pressed="true" data-version="new">Сейчас</button><button aria-pressed="false" data-version="old">Раньше</button></div></div>
+  <div id="listen">
+    <button data-clip="grass"><span>▶</span><b>Трава</b><em>Двойной шелест</em></button>
+    <button data-clip="path"><span>▶</span><b>Песок</b><em>Сыпучий хруст</em></button>
+    <button data-clip="ash"><span>▶</span><b>Пепел</b><em>Мягкий шаг и щелчок</em></button>
+  </div>
+  <audio preload="none"></audio>
+</section>
+<nav aria-label="Кадры из игры"></nav>
+<figure><a id="frame" href="next.jpg"><img src="next.jpg" alt="Второй противник"></a><figcaption aria-live="polite"></figcaption></figure>
+<footer><span>Игровой кадр открывается в полном размере.</span><a href="../v10/index.html">Прошлая версия</a><a href="../atlas/index.html">Атлас спрайтов</a></footer>
+<script>
+const frames = [
+  ["next","Вторая цель","Shift + R переносит золотое кольцо на другого видимого врага. Кот поворачивается к нему с обычной задержкой. A и D ведут по дуге."],
+  ["first","Первая цель","R выбирает ближайшего видимого противника. Ещё одно нажатие снимает фокус. Клик по земле возвращает управление мышью."],
+  ["angle","Угол дома","Бирюзовые стрелки показывают шаги по дуге, красная отметка означает закрытый шаг. Янтарная стрелка под курсором показывает, что к клетке надо идти в обход."],
+  ["walk","Маршрут","Светлые следы с тёмным контуром идут по камню, траве и мелководью."],
+  ["strike","Атака","Z и клик задают подход на дистанцию удара. Красные следы заканчиваются перед выбранной клеткой."],
+  ["cross","Защита","В спарринге копейщик встречает верхний удар защитой. Скрещённые мечи рядом со здоровьем показывают, кто в бою."],
+  ["block","Блок","После блока оружию атакующего нужны ещё 150 мс для следующей подготовки. Золотая дуга показывает задержку."],
+  ["raised","Стена","Каменная стена на карте сада."],
+  ["flat","Основания","Ё показывает светло-серые плиты стены и основания препятствий. Цвет и форма помогают отличить прямые углы от срезанных."],
+  ["arena","Дуэль","Дуэль осталась один на один. Второй противник добавлен только в сад."]
+];
+const nav=document.querySelector("nav"), image=document.querySelector("img"), link=document.querySelector("#frame");
+frames.forEach(([file,label,description],i)=>{
+  const button=document.createElement("button");
+  button.textContent=label;
+  button.onclick=()=>{
+    for(const choice of nav.children)choice.setAttribute("aria-pressed",String(choice===button));
+    image.src=link.href=file+".jpg";
+    image.alt=label;
+    document.querySelector("figcaption").textContent=description;
+  };
+  nav.append(button);
+  if(!i)button.click();
+  else button.setAttribute("aria-pressed","false");
+});
+const sound=document.querySelector("audio");
+const clips=[...document.querySelectorAll("[data-clip]")];
+const versions=[...document.querySelectorAll("[data-version]")];
+let prefix="",selected=null;
+function stop(){
+  sound.pause();
+  for(const button of clips){
+    button.setAttribute("aria-pressed","false");
+    button.querySelector("span").textContent="▶";
+  }
+}
+function play(button){
+  stop();
+  selected=button;
+  sound.src=prefix+button.dataset.clip+".wav";
+  button.querySelector("span").textContent="Ⅱ";
+  button.setAttribute("aria-pressed","true");
+  sound.play().catch(e=>{if(e.name!=="AbortError")stop()});
+}
+for(const button of clips){
+  button.onclick=()=>button===selected&&!sound.paused?stop():play(button);
+}
+for(const button of versions){
+  button.onclick=()=>{
+    prefix=button.dataset.version==="old"?"../v10/":"";
+    for(const version of versions)version.setAttribute("aria-pressed",String(version===button));
+    drawWaves();
+    if(selected)play(selected);
+  }
+}
+
+const waveforms={"grass.wav":[10,8,7,7,3,1,1,1,1,1,1,1,10,8,5,8,5,1,1,1,1,1,1,1,10,8,4,7,7,3,1,1,1,1,1,1,10,8,7,8,3,1,1,1,1,1,1,1],"../v10/grass.wav":[9,7,6,5,4,2,1,1,1,1,1,1,9,8,6,5,3,1,1,1,1,1,1,1,9,7,6,5,3,1,1,1,1,1,1,1,9,7,6,6,4,2,1,1,1,1,1,1],"path.wav":[10,10,8,7,5,4,4,2,1,1,1,1,12,11,8,7,6,5,3,2,1,1,1,1,11,11,8,6,6,4,4,2,1,1,1,1,12,10,9,7,5,4,4,2,1,1,1,1],"../v10/path.wav":[8,8,8,5,4,2,1,1,1,1,1,1,8,9,7,5,3,1,1,1,1,1,1,1,8,8,7,5,3,1,1,1,1,1,1,1,8,8,8,6,4,2,1,1,1,1,1,1],"ash.wav":[8,7,7,6,5,3,1,1,1,1,1,1,9,7,6,6,4,3,1,1,1,1,1,1,7,9,6,7,4,3,2,1,1,1,1,1,8,8,6,5,3,2,1,1,1,1,1,1],"../v10/ash.wav":[8,7,7,7,5,3,1,1,1,1,1,1,9,7,7,6,5,3,1,1,1,1,1,1,8,9,7,6,5,3,1,1,1,1,1,1,8,8,7,5,3,2,1,1,1,1,1,1]};
+function drawWaves(){
+  for(const button of clips){
+    const peaks=waveforms[prefix+button.dataset.clip+".wav"];
+    const bars=peaks.map((h,i)=>"M"+(i*2+1)+" "+(15-h)+"v"+(2*h)).join(" ");
+    button.querySelector('svg')?.remove();
+    button.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 96 30" aria-hidden="true"><path stroke="currentColor" stroke-width="1.25" d="'+bars+'"/></svg>');
+  }
+}
+drawWaves();
+sound.onended=stop;
+stop();
+</script>
+</html>

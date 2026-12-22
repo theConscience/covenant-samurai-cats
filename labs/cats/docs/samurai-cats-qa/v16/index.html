@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Святилище Эха · Острие и дым</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#e5c28a;--frost:#91dfce;--line:#314346}
+body{margin:0 auto;width:min(1150px,94%);background:radial-gradient(ellipse at 75% 0,#173838,transparent 58%),#081116;color:#e9e7dc;font:15px/1.5 system-ui,sans-serif}
+header,nav,footer,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.controls{justify-content:space-between}
+header{margin:24px 0}
+h1{font:normal clamp(27px,3.8vw,42px) Georgia,serif;color:#f0d7a8;margin:4px 0 0}
+small{display:block;color:var(--gold);letter-spacing:.18em;font-size:11px;text-transform:uppercase}
+a{color:var(--frost);text-underline-offset:4px}
+button,.play{border:1px solid var(--line);border-radius:8px;color:#ece9d9;padding:7px 12px;cursor:pointer;background:#142327;font:inherit;text-decoration:none}
+button:hover,.play:hover,button[aria-pressed=true]{border-color:var(--gold);color:#ffdaa0;background:#322b21}
+.play{color:#0d241e;background:var(--frost);border-color:#bfefdf;font-weight:600}
+figure{margin:0;background:#0a1419;border:1px solid #536050;border-radius:12px;overflow:hidden}
+img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}
+figcaption{padding:14px 18px;border-top:1px solid var(--line);min-height:82px}
+b{color:#ffdaa0;margin-right:12px}
+nav{margin:16px 0}#frames{gap:7px}#frames button{font-size:13px}
+footer{padding:18px 0 30px;border-top:1px solid var(--line);margin-top:22px;font-size:13px;color:#b1bfbd}
+button:focus-visible,a:focus-visible{outline:2px solid #a8ffde;outline-offset:2px}
+</style>
+<header><a href="../../../../rhythm-hub/">Все стенды</a>
+<div><small>Святилище Эха &nbsp; / &nbsp; 16</small><h1>Острие и дым</h1></div>
+<nav aria-label="Запуск игры"><a class="play" href="../../../">В сад</a><a href="../../../?mode=duel&amp;gap=1&amp;fencing=1&amp;p1Weapon=spear&amp;p1Level=high&amp;p2Weapon=spear&amp;p2Level=low&amp;line=horizontal">Два копья</a><a href="../../../?mode=duel&amp;arena=wide&amp;p1Weapon=spear&amp;p2Weapon=spear">На арену</a></nav>
+</header>
+<main>
+<figure><a id="full" target="_blank" rel="noopener"><img id="frame" width="1440" height="840"></a>
+<figcaption aria-live="polite"><b id="name"></b><span id="note"></span></figcaption></figure>
+<nav aria-label="Выбрать кадр" id="frames"></nav>
+<div class="controls"><div><button id="prev" aria-label="Предыдущий кадр">←</button> <button id="next" aria-label="Следующий кадр">→</button></div>
+<span id="count"></span><a href="../index.html">Все материалы</a><a href="../../../guide.html">Справочник</a><a href="../../../changes.html">Карта изменений</a></div>
+</main>
+<footer><span>Игровые кадры Chromium. Нажмите на изображение, чтобы открыть его в полном размере.</span>
+<a href="../v15/index.html">Предыдущая подборка</a></footer>
+<script>
+const shots = [["thrust16","Прямой укол","Оба кота атакуют в один такт. Сиро колет в верхнюю линию, Куро — в нижнюю."],["stance16","Изготовка","Перед ударом копейщики отводят оружие, сохраняя высоту стойки."],["rest16","Возврат","После контакта коты возвращают копьё в исходное положение."],["diag16","По диагонали","Выпад наискось короче в экранной проекции."],["vertical16","Вдоль дорожки","Вид спереди и со спины. Направление копья совпадает с направлением атаки."],["arena16","Свободная арена","Те же позы и правила удара в бою с обходами."],["rise16","Бросок","Сиро бросил бомбу на четыре клетки. Один заряд потрачен."],["fly16","В полёте","Верхняя точка дуги. Куро ещё виден и может уйти."],["drop16","Последний тик","До приземления 50 мс. Цель броска закреплена на земле."],["pop16","Раскрытие","На выбранной клетке появляется дым. С этого момента отсчитываются пять секунд."],["smoke16","Под прикрытием","Содержимое клеток скрыто. Куро может сменить позицию."],["garden16","Бросок в саду","Бомба летит в выбранную клетку. Её тень движется по земле."],["disappear16","Завеса","Внутри дыма противник скрыт от наблюдателя."],["trail16","След у ручья","На отметке 9,8 секунды видна тропа, по которой прошёл кот."],["duration16","Длительность","Настройки симуляции → Следы лап. Начальный срок 30 секунд. Ноль отключает отпечатки."]];
+let index=0;
+const byId=id=>document.getElementById(id);
+function show(n){
+  index=(n+shots.length)%shots.length;
+  const [file,name,note]=shots[index];
+  byId("frame").src=byId("full").href=file+".jpg";
+  byId("frame").alt=byId("name").textContent=name;
+  byId("note").textContent=note;
+  byId("count").textContent=(index+1)+" / "+shots.length;
+  Array.from(byId("frames").children).forEach((el,i)=>el.setAttribute("aria-pressed",i===index));
+  history.replaceState(null,"","#"+file);
+}
+shots.forEach(([,name],i)=>{
+  const button=document.createElement("button");
+  button.textContent=name;button.onclick=()=>show(i);
+  byId("frames").append(button);
+});
+byId("prev").onclick=()=>show(index-1);
+byId("next").onclick=()=>show(index+1);
+addEventListener("keydown",event=>{
+  if(event.key==="ArrowLeft")show(index-1);
+  if(event.key==="ArrowRight")show(index+1);
+});
+show(Math.max(0,shots.findIndex(([file])=>file===location.hash.slice(1))));
+</script></html>

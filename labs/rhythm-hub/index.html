@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Covenant · Стенды</title>
+    <title>Covenant Fighters · Игры и мастерская</title>
     <link rel="icon" href="data:," />
     <style>
       * {
@@ -127,14 +127,38 @@
       .featured div p {min-height:48px;margin-bottom:16px}
       .featured a {padding:9px 13px}
       .archive {margin:36px 0 16px}
+      .sections {margin:12px 0 16px}
+      .sections a {border-color:#425d60;color:#b1e3dc}
+      .sanctuary img {height:188px;object-fit:cover}
+      #pvp {margin-bottom:20px}
+      #pvp~p{margin-top:8px}
+      .archive {scroll-margin-top:12px}
     </style>
-    <script type="module" crossorigin src="./assets/index-DZPsm99f.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BrpDL2vZ.css">
+    <script type="module" crossorigin src="./assets/index-DV4HdWI_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-di1ZC00l.css">
   </head>
   <body>
     <main>
       <small>✦　Covenant Fighters　 /　 Playtest</small>
-      <h1>Лаборатория ритма</h1>
+      <h1>Святилище Эха</h1>
+      <nav class="sections" aria-label="Общее меню">
+        <a href="#garden">Карта</a><a href="#pvp">Два игрока</a><a href="#training">Тренировки</a><a href="#rhythms">Ритмы</a><a href="#library">Библиотека</a><a href="#archive">Архив</a>
+      </nav>
+      <a class="free sanctuary" id="garden" href="../cats/">
+        <div><b>Сад　 /　 Один игрок</b><strong>Войти в Святилище ↗</strong>
+        <span>Исследуй карту, сражайся и собирай трофеи. В меню «Боты сада» выбери поведение каждого кота.</span></div>
+        <img src="../cats/assets/shrine/garden.webp" alt="Изометрический сад у святилища" />
+      </a>
+      <div class="featured" id="pvp">
+        <div><b>Одна клавиатура　 /　 PvP</b><h2>Игрок против игрока</h2>
+          <p>Обычная дуэль на линии или бой со свободным перемещением. До старта проверьте клавиши обоих игроков.</p>
+          <a href="../cats/?mode=duel&amp;fencing=1&amp;lastStands=0">Линия</a><a href="../cats/?mode=duel&amp;arena=wide&amp;lastStands=0">Арена</a>
+        </div>
+        <div><b>Два игрока　 /　 Шесть ритмов</b><h2>Лаборатория ритма</h2>
+          <p>Выберите длительность, оружие и ритм для проверки одних и тех же приёмов вдвоём.</p>
+          <a href="../cats/?trainer=line&amp;opponent=human">Линия</a><a href="../cats/?trainer=wide&amp;opponent=human">Арена</a><a href="../cats/rhythm-cats/?combat=mixed&amp;opponent=human">У замка</a>
+        </div>
+      </div>
       <p>
         Клавиши сохраняются в этом браузере. Выбери стенд, назначь управление или верни стандартную раскладку.
         В меню «Аа» отдельно включаются названия заклинаний и сообщения о блоке и промахе.
@@ -144,6 +168,7 @@
         <select id="profile" aria-label="Режим для настройки клавиш"></select>
         <button id="configure-keys" aria-haspopup="dialog" disabled>Настроить клавиши</button>
       </div>
+      <h2 class="archive" id="training">Тренировки с ботом</h2>
       <a class="free" href="../cats/?trainer=wide&amp;opponent=medium">
         <div><b>Арена 7×7　/　Бот и два игрока</b>
           <strong>Арена с ботом　↗</strong>
@@ -166,19 +191,33 @@
         <summary>Управление мышью и клавиатурой</summary>
         <p>В бою с ботом выбери приём на панели. Для заклинания нажми «На себя», «На противника» или укажи цель на поле. Шар и туман бьют по выбранной клетке. Враг может уйти до попадания.</p>
         <p>По умолчанию X подтверждает прицел шара и тумана у Сиро, клавиша ] у Куро. Для дымовой бомбочки и телепорта на арене и на линии подтверждение остаётся на Z и &#92;. Мышью можно нажать «В клетку».</p>
-        <p>На арене клик по подсвеченной клетке задаёт шаг или скачок. Shift с кликом выбирает скачок. Для удара нажми на противника. На линии «Дистанция» меняет сближение на отход. Кнопки паузы на панели приёмов переносят долю бойца.</p>
-        <p>На линии и арене до старта можно заменить заклинание правой кнопкой мыши. При настройке клавиш повтори занятую клавишу для обмена. В поединке у замка можно назначать и сочетания с Shift. Клавиши сохраняются в этом браузере для каждого стенда.</p>
+        <p>На арене клик по подсвеченной клетке задаёт шаг или скачок. Shift с кликом выбирает скачок. Для удара нажми на противника. На линии «Дистанция» меняет сближение на отход. Кнопки со временем в миллисекундах переносят долю бойца.</p>
+        <p>На линии и арене до старта можно заменить заклинание правой кнопкой мыши. При настройке клавиш повтори занятую клавишу для обмена. В поединке у замка можно назначать и сочетания с Shift. Для быстрой смены клавиши нажми ПКМ или Ctrl + ЛКМ на приёме. Клавиши второго игрока защищены от повторного назначения. Клавиши сохраняются в этом браузере для каждого стенда.</p>
+      </details>
+      <details>
+        <summary>Перенос доли · что делают ¼ и ½</summary>
+        <p>Перенос задерживает только твою следующую возможность. При цикле 800 мс в III–VI можно выбрать +200 или +400 мс. В I и II фаза фиксирована, обе команды пропускают 800 мс. Мировой ритм идёт дальше.</p>
+        <p>Начни в IV режиме. Сразу после удара нажми Tab или Shift + Tab на арене, у замка — C или D. Сравни время новой доли с долей соперника. До следующей возможности повторный перенос закрыт. Удержание продлевает ожидание. Если уже начался замах с фиксацией или стоит ручная команда, перенос недоступен.</p>
+        <p><a href="../cats/?trainer=wide&amp;opponent=dummy&amp;mode=4&amp;a=spear&amp;auto=true&amp;cycle=800&amp;phaseA=0&amp;speed=0.5">Попробовать перенос на мишени · скорость ×½</a></p>
       </details>
       <details id="rhythms">
         <summary>Шесть ритмов боя · правила и примеры</summary>
         <div></div>
       </details>
-      <footer>
-        <a href="../cats/">Сад</a><a href="../cats/?mode=duel&amp;fencing=1&amp;lastStands=0">Линия вдвоём</a>
-        <a href="../cats/?mode=duel&amp;arena=wide&amp;lastStands=0">Арена вдвоём · подсветка</a>
-        <a href="../cats/?trainer=wide&amp;opponent=hard">Арена · мастер</a>
-      </footer>
-      <h2 class="archive">Предыдущие версии</h2>
+      <h2 class="archive" id="library">Библиотека</h2>
+      <div class="featured">
+        <div><b>Как играть</b><h2>Правила и предметы</h2>
+          <p>Управление, приёмы, оружие, магия, поверхности и развитие прототипа.</p>
+          <a href="../cats/guide.html">Справочник</a><a href="../cats/changes.html">Карта изменений</a>
+          <a href="#rhythms">Как выбрать ритм</a><a href="../cats/?bots=1">Боты сада</a>
+        </div>
+        <div><b>Мастерская</b><h2>Графика и звук</h2>
+          <p>Сравни версии спрайтов, посмотри ранние анимации и послушай звуки мира.</p>
+          <a href="../cats/docs/samurai-cats-qa/index.html">Галереи</a><a href="../cats/docs/samurai-cats-qa/atlas/index.html">Атлас</a>
+          <a href="../cats/guide.html#assets">Все ассеты</a><a href="../cats/docs/samurai-cats-qa/v16/index.html">Галерея 16</a>
+        </div>
+      </div>
+      <h2 id="archive" class="archive">Предыдущие версии</h2>
       <section>
         <article>
           <b>02　/　Коты-самураи</b>

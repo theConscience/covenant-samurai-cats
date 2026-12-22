@@ -1,0 +1,266 @@
+[
+  {
+    "name": "yariThrust",
+    "kind": "cats",
+    "file": "cats/v7/2026-12-18T21-12-31-004Z-yariThrust.png",
+    "version": 7,
+    "stamp": "2026-12-18T21:12:31.004Z",
+    "sha256": "1868a8b182f255d895d4526cbc565bc378a1cb4cb9c829311f8a9453b57809eb"
+  },
+  {
+    "name": "defeat",
+    "kind": "cats",
+    "file": "cats/v6/2026-12-18T19-06-23Z-defeat.png",
+    "version": 6,
+    "stamp": "2026-12-18T19:06:23Z",
+    "sha256": "ec82b8d065e2531bc94202c1aae6e5b0c4dd3bb4dbea013b60c348a332146a93"
+  },
+  {
+    "name": "backflip",
+    "kind": "cats",
+    "file": "cats/v6/2026-12-18T19-06-23Z-backflip.png",
+    "version": 6,
+    "stamp": "2026-12-18T19:06:23Z",
+    "sha256": "54fec6d38259cefde1a7c5048519c5407d93b1b323a9e13011c6acd76981c753"
+  },
+  {
+    "name": "burnedWood",
+    "kind": "garden",
+    "file": "garden/v5/2026-12-18T18-13-04-152Z-burnedWood.png",
+    "version": 5,
+    "stamp": "2026-12-18T18:13:04.152Z",
+    "sha256": "008cf7c79d5b794f1d6ff66c98655cd41597dc3b3bcbc76ebdd5c3eef3ca8846"
+  },
+  {
+    "name": "yariStride",
+    "kind": "cats",
+    "file": "cats/v4/2026-12-18T13-40-32-410Z-yariStride.png",
+    "version": 4,
+    "stamp": "2026-12-18T13:40:32.410Z",
+    "sha256": "4d7a32182e640676bcce65337df96242c13dfaa39a9fabedf14c59563793a50c"
+  },
+  {
+    "name": "bareTrees",
+    "kind": "garden",
+    "file": "garden/v4/2026-12-18T13-33-12-139Z-bareTrees.png",
+    "version": 4,
+    "stamp": "2026-12-18T13:33:12.139Z",
+    "sha256": "030551cdedb3b2777931de6051225b24811f2dd505f9e957331a7cea0b9cd39c"
+  },
+  {
+    "name": "shinobi",
+    "kind": "cats",
+    "file": "cats/v4/2026-12-18T13-34-14-860Z-shinobi.png",
+    "version": 4,
+    "stamp": "2026-12-18T13:34:14.860Z",
+    "sha256": "8a20fc12b46b8589d285f037b606405c5dd809fee96aa517f9cd7a9501d123e6"
+  },
+  {
+    "name": "yariHigh",
+    "kind": "cats",
+    "file": "cats/v4/2026-12-18T13-35-47-372Z-yariHigh.png",
+    "version": 4,
+    "stamp": "2026-12-18T13:35:47.372Z",
+    "sha256": "29e8b3815ee90b9b395db3eb873db1a31d2cd99817a3679e3c5febf04cf1c143"
+  },
+  {
+    "name": "yariLow",
+    "kind": "cats",
+    "file": "cats/v4/2026-12-18T13-35-05-445Z-yariLow.png",
+    "version": 4,
+    "stamp": "2026-12-18T13:35:05.445Z",
+    "sha256": "dee7893c55eeab9966a2c238ba19214b591d049169e927593897c3af44925c32"
+  },
+  {
+    "name": "jodan",
+    "kind": "cats",
+    "file": "cats/v4/2026-12-18T13-34-12-813Z-jodan.png",
+    "version": 4,
+    "stamp": "2026-12-18T13:34:12.813Z",
+    "sha256": "715a75437025891dd060639dd66a217fac51a951ffe69e8b88bae5f917dd5217"
+  },
+  {
+    "name": "ashBed",
+    "kind": "garden",
+    "file": "garden/v4/2026-12-18T13-35-24-646Z-ashBed.png",
+    "version": 4,
+    "stamp": "2026-12-18T13:35:24.646Z",
+    "sha256": "87f0a83f49b65e6b91a5f63f5700c14c0cc83218a880821bd94fc72171c9076f"
+  },
+  {
+    "name": "dashclawsPass",
+    "kind": "cats",
+    "file": "cats/v3/2026-12-17T18-11-05-435Z-dashclawsPass.png",
+    "version": 3,
+    "stamp": "2026-12-17T18:11:05.435Z",
+    "sha256": "6758c43565061edf0ff6444547edab0792236dedb6d816d0b16038d61a207ca3"
+  },
+  {
+    "name": "dashclawsOpp",
+    "kind": "cats",
+    "file": "cats/v3/2026-12-17T18-10-37-304Z-dashclawsOpp.png",
+    "version": 3,
+    "stamp": "2026-12-17T18:10:37.304Z",
+    "sha256": "f463c1fb7790c20ec469bb31395550e0f1aca7bafbbf1515583e98c8fc28b32d"
+  },
+  {
+    "name": "basalt",
+    "kind": "walls",
+    "file": "walls/v3/2026-12-17T18-10-02-540Z-basalt.png",
+    "version": 3,
+    "stamp": "2026-12-17T18:10:02.540Z",
+    "sha256": "f723dd84b266283e037170dfe6bfa601d4af7d4b2f2c4ad2ab439fb2243903d4"
+  },
+  {
+    "name": "dashbladesPass",
+    "kind": "cats",
+    "file": "cats/v3/2026-12-17T18-09-31-041Z-dashbladesPass.png",
+    "version": 3,
+    "stamp": "2026-12-17T18:09:31.041Z",
+    "sha256": "84b0aafb4f03544c1f1bd59f2bb20178e207e68c3eaebf90ad39046576020a7b"
+  },
+  {
+    "name": "dashbladesOpp",
+    "kind": "cats",
+    "file": "cats/v3/2026-12-17T18-09-03-680Z-dashbladesOpp.png",
+    "version": 3,
+    "stamp": "2026-12-17T18:09:03.680Z",
+    "sha256": "5e7470bb39a140fadad35e3d6fa8953d244a7d9bc5712b00121114f58bb3d8ed"
+  },
+  {
+    "name": "undergrowth",
+    "kind": "garden",
+    "file": "garden/v2/2026-12-17T17-48-45-766Z-undergrowth.png",
+    "version": 2,
+    "stamp": "2026-12-17T17:48:45.766Z",
+    "sha256": "db3a0d6e1b39d3b165034a6936b26907920a7a1d4fb67e49dc6b972dff4ec416"
+  },
+  {
+    "name": "dashblades",
+    "kind": "cats",
+    "file": "cats/v2/2026-12-17T17-41-54-971Z-dashblades.png",
+    "version": 2,
+    "stamp": "2026-12-17T17:41:54.971Z",
+    "sha256": "b05660fc9c1f810860a7e5eed41b532863d797c0cd946676df53b915e40b7972"
+  },
+  {
+    "name": "dashclaws",
+    "kind": "cats",
+    "file": "cats/v2/2026-12-17T17-41-16-037Z-dashclaws.png",
+    "version": 2,
+    "stamp": "2026-12-17T17:41:16.037Z",
+    "sha256": "28282be599b70accf61eafb55c0c63082ee9c91a3828e9f0bedc779664294403"
+  },
+  {
+    "name": "strikeblades",
+    "kind": "cats",
+    "file": "cats/v2/2026-12-17T17-40-39-993Z-strikeblades.png",
+    "version": 2,
+    "stamp": "2026-12-17T17:40:39.993Z",
+    "sha256": "27ea3fba5ba211fb7c007942209c561d17fb1711c44172f76ba6b17bbe1450b6"
+  },
+  {
+    "name": "strikeclaws",
+    "kind": "cats",
+    "file": "cats/v2/2026-12-17T17-40-00-406Z-strikeclaws.png",
+    "version": 2,
+    "stamp": "2026-12-17T17:40:00.406Z",
+    "sha256": "6b444b19d84b3be7248627d5fb859aa166dc96bccef14af1f10fc0cd185c93b9"
+  },
+  {
+    "name": "terrain",
+    "kind": "garden",
+    "file": "garden/v2/2026-12-17T17-38-51-231Z-terrain.png",
+    "version": 2,
+    "stamp": "2026-12-17T17:38:51.231Z",
+    "sha256": "4ecd1c7af280d3223219e81584f3f8b3f431a1d0b75d89fc6c35774dc48b00d1"
+  },
+  {
+    "name": "turnclaws",
+    "kind": "cats",
+    "file": "cats/v2/2026-12-17T17-38-45-903Z-turnclaws.png",
+    "version": 2,
+    "stamp": "2026-12-17T17:38:45.903Z",
+    "sha256": "16b64046dd24da18cf8c000f366352926a923f0c285b3ce6ccb8d32adb8f9068"
+  },
+  {
+    "name": "fire",
+    "kind": "walls",
+    "file": "walls/v2/2026-12-17T17-38-16-940Z-fire.png",
+    "version": 2,
+    "stamp": "2026-12-17T17:38:16.940Z",
+    "sha256": "9a9efe9d75a8da4c75661d2bcb216a881a5ee92f3380be03c0ed738cf092cde9"
+  },
+  {
+    "name": "turnblades",
+    "kind": "cats",
+    "file": "cats/v2/2026-12-17T17-38-12-134Z-turnblades.png",
+    "version": 2,
+    "stamp": "2026-12-17T17:38:12.134Z",
+    "sha256": "4fc347e13953c097303453a383df6d31229d19c4c7b74fc56bc443c850955cc8"
+  },
+  {
+    "name": "garden",
+    "kind": "garden",
+    "file": "garden/v2/2026-12-17T17-37-35-970Z-garden.png",
+    "version": 2,
+    "stamp": "2026-12-17T17:37:35.970Z",
+    "sha256": "095b8aa414719aa5340acd237afce61d443aa928056062feaff11e90ad6387b3"
+  },
+  {
+    "name": "walls",
+    "kind": "walls",
+    "file": "walls/v1/2026-12-17T17-23-28-170Z-walls.png",
+    "version": 1,
+    "stamp": "2026-12-17T17:23:28.170Z",
+    "sha256": "9c9c21bf8004cbd2f119ea46fc82da5e19eac05e7096e3a524f36830d7a1f24d"
+  },
+  {
+    "name": "stride",
+    "kind": "cats",
+    "file": "cats/v1/2026-12-17T17-19-08-710Z-stride.png",
+    "version": 1,
+    "stamp": "2026-12-17T17:19:08.710Z",
+    "sha256": "79d89cf5727dfb89b91560d58922ee7610dd40c21bdc0dcff0839d795f4f73f2"
+  },
+  {
+    "name": "claws",
+    "kind": "cats",
+    "file": "cats/v1/2026-12-17T17-11-44-673Z-claws.png",
+    "version": 1,
+    "stamp": "2026-12-17T17:11:44.673Z",
+    "sha256": "0aa2dc91bd2b582adb4066eb34975ae220709f88355d61e5bfe62841f515980b"
+  },
+  {
+    "name": "stone",
+    "kind": "garden",
+    "file": "garden/v1/2026-12-17T17-11-44-339Z-stone.png",
+    "version": 1,
+    "stamp": "2026-12-17T17:11:44.339Z",
+    "sha256": "3cc5d2bb502369c322a48489a4ea1e9d7ab9a65bd2bd338259fb53e51a1ffa72"
+  },
+  {
+    "name": "skills",
+    "kind": "icons",
+    "file": "icons/v1/2026-12-17T17-10-00-062Z-skills.png",
+    "version": 1,
+    "stamp": "2026-12-17T17:10:00.062Z",
+    "sha256": "1f914d564aa283b4183855f84a519a9ee80ce61a181b19a242a8cbabd7d91fb4"
+  },
+  {
+    "name": "blades",
+    "kind": "cats",
+    "file": "cats/v1/2026-12-17T17-09-26-573Z-blades.png",
+    "version": 1,
+    "stamp": "2026-12-17T17:09:26.573Z",
+    "sha256": "1f99a6c39057c0275a9b30162951b3d89e765d08af0db65c94f6e2bbfef861d6"
+  },
+  {
+    "name": "court",
+    "kind": "garden",
+    "file": "garden/v1/2026-12-17T17-09-01-285Z-court.png",
+    "version": 1,
+    "stamp": "2026-12-17T17:09:01.285Z",
+    "sha256": "3b5e19a1435f007b4ea58ce7490665d91f9cf4dc5851eb08b8c47165ecc61f83"
+  }
+]

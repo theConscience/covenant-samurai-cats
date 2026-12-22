@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сад самураев · обход цели</title>
+<style>
+:root{color-scheme:dark;--bg:#0e171c;--fg:#f7ecd5;--dim:#b3c4c0;--lit:#ffe1a0;--track:#73e5ce;--line:#364749;--danger:#ff8a75;--panel:#172429}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:clamp(16px,4vw,48px);max-width:1100px;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+h1,h2{font-family:Georgia,serif;font-weight:400;margin:0}
+h1{font-size:clamp(29px,4.7vw,46px)}
+h2{font-size:24px}
+a{color:var(--lit);text-underline-offset:4px}
+p{margin:6px 0;color:var(--dim);max-width:78ch}
+nav,form,footer,.legend{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+nav{justify-content:space-between;font-size:14px;color:var(--lit);margin-bottom:20px}
+form{margin:24px 0}
+label{display:flex;align-items:center;gap:9px}
+select{max-width:100%;font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:10px;border-radius:6px}
+input{width:20px;height:20px;accent-color:var(--track)}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr));gap:16px}
+article{background:var(--panel);padding:18px;border:1px solid var(--line);border-radius:10px}
+svg{display:block;width:100%;margin:12px 0}
+output{color:var(--track);font-size:15px}
+.legend,footer{margin:18px 0;font-size:14px;color:var(--dim)}
+b{color:var(--lit);font-weight:500}
+footer{padding-top:18px;border-top:1px solid var(--line)}
+</style>
+<nav><span>СВЯТИЛИЩЕ ЭХА　 /　 ТАКТИКА</span><a href="../../../">В сад →</a></nav>
+<h1>Обход цели в фокусе</h1>
+<p>Один шаг соответствует переходу между клетками. Бирюзовая линия показывает путь при удержании клавиши. Враг остаётся на месте.</p>
+<form>
+<label>Старт<select id="start"><option value="-1,0">Вплотную</option><option value="-1,1">Наискосок</option><option value="-2,0">Через клетку</option></select></label>
+<label>Обход<select id="key"><option>D</option><option>A</option></select></label>
+<label><input id="crate" type="checkbox">Ящик у врага</label>
+</form>
+<main>
+<article><h2>Сейчас в саду</h2><p>Запись шагов из симуляции</p><svg role="img"></svg><output aria-live="polite"></output></article>
+<article><h2>По кольцу клеток</h2><p>Предложение для обсуждения</p><svg role="img"></svg><output aria-live="polite"></output></article>
+</main>
+<div class="legend"><span><b>●</b> Старт</span><span style="color:var(--danger)">◆ Враг</span><span>Подсветка — соседние клетки</span><span>Пунктир — закрытый шаг</span></div>
+<p id="detail"></p>
+<footer><span>Кадры из игры</span><a href="bases.jpg">Основания</a><a href="wall.gif">Кладка</a><a href="wind.gif">Ускорение</a><a href="duel.jpg">Дуэль</a></footer>
+<script>
+// Offsets from the stationary target, collected at 50 ms ticks. Only changed cells are listed.
+const measured={"crate-1,0D":{"route":[[-1,0],[0,1]],"stop":[1,0]},"crate-1,0A":{"route":[[-1,0],[0,-1],[1,0]],"stop":[0,1]},"crate-1,1D":{"route":[[-1,1],[0,2]],"stop":[1,1]},"crate-1,1A":{"route":[[-1,1],[-2,0],[-1,-1],[0,-2],[1,-1],[2,0]],"stop":[1,1]},"crate-2,0D":{"route":[[-2,0],[-2,1],[-1,2],[0,2],[1,2]],"stop":[2,1]},"crate-2,0A":{"route":[[-2,0],[-2,-1],[-1,-2],[0,-2],[1,-2],[2,-1],[2,0],[2,1]],"stop":[1,2]},"empty-1,0D":{"route":[[-1,0],[0,1],[1,0],[0,-1],[-1,0]],"stop":null},"empty-1,0A":{"route":[[-1,0],[0,-1],[1,0],[0,1],[-1,0]],"stop":null},"empty-1,1D":{"route":[[-1,1],[0,2],[1,1],[2,0],[1,-1],[0,-2],[-1,-1],[-2,0],[-1,1]],"stop":null},"empty-1,1A":{"route":[[-1,1],[-2,0],[-1,-1],[0,-2],[1,-1],[2,0],[1,1],[0,2],[-1,1]],"stop":null},"empty-2,0D":{"route":[[-2,0],[-2,1],[-1,2],[0,2],[1,2],[2,1],[2,0],[2,-1],[1,-2],[0,-2],[-1,-2],[-2,-1],[-2,0]],"stop":null},"empty-2,0A":{"route":[[-2,0],[-2,-1],[-1,-2],[0,-2],[1,-2],[2,-1],[2,0],[2,1],[1,2],[0,2],[-1,2],[-2,1],[-2,0]],"stop":null}}
+const start=document.getElementById("start"), key=document.getElementById("key"), crate=document.getElementById("crate")
+const diagrams=document.querySelectorAll("article")
+const near=[[-1,0],[-1,1],[0,1],[1,1],[1,0],[1,-1],[0,-1],[-1,-1]]
+const far=[[-2,0],[-2,1],[-2,2],[-1,2],[0,2],[1,2],[2,2],[2,1],[2,0],[2,-1],[2,-2],[1,-2],[0,-2],[-1,-2],[-2,-2],[-2,-1]]
+function draw(card,{route,stop}) {
+  const svg=card.querySelector("svg"), w=svg.clientWidth, u=w/10.25, v=u/2, rad=Math.min(u*.26,10)
+  const pos=([x,y])=>[w/2+(x-y)*u,w/4+(x+y)*v]
+  const line=(p,q)=>'M'+pos(p)+' L'+pos(q)
+  svg.setAttribute('viewBox','0 0 '+w+' '+w/2)
+  let shapes=''
+  for(let x=-2;x<=2;x++) for(let y=-2;y<=2;y++) {
+    const [a,b]=pos([x,y])
+    const inside=Math.max(Math.abs(x),Math.abs(y))===1
+    shapes+='<path d="M'+a+' '+(b-v)+' l'+u+' '+v+' l-'+u+' '+v+' l-'+u+' -'+v+' Z" fill="'+(inside?'#244644':'var(--bg)')+'" stroke="var(--line)"/>'
+  }
+  if(crate.checked) {
+    const [x,y]=pos([1,1]), d=v*.88
+    shapes+='<g transform="translate('+x+' '+y+')" stroke="#edba77" fill="#795034" stroke-width="2"><rect x="-'+d+'" y="-'+d+'" width="'+2*d+'" height="'+2*d+'"/><path d="M-'+d+' '+d+' L'+d+' -'+d+'"/></g>'
+  }
+  const [a,b]=pos([0,0])
+  shapes+='<path d="M'+a+' '+(b-rad*1.35)+' l'+rad+' '+rad*1.35+' l-'+rad+' '+rad*1.35+' l-'+rad+' -'+rad*1.35+' Z" fill="var(--danger)"/>'
+  if(stop) shapes+='<path d="'+line(route.at(-1),stop)+'" stroke="var(--danger)" stroke-width="3" stroke-dasharray="4 4"/>'
+  for(let i=1;i<route.length;i++) {
+    const [x,y]=pos(route[i-1]),[xx,yy]=pos(route[i])
+    const angle=Math.atan2(yy-y,xx-x)*180/Math.PI
+    shapes+='<path d="'+line(route[i-1],route[i])+'" stroke="var(--track)" stroke-width="2.6"/><path transform="translate('+(x+xx)/2+' '+(y+yy)/2+') rotate('+angle+')" d="M-3 -5L5 0L-3 5Z" fill="var(--track)"/><circle cx="'+xx+'" cy="'+yy+'" r="4" fill="var(--track)"/>'
+  }
+  const [x,y]=pos(route[0])
+  svg.innerHTML=shapes+'<circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="var(--lit)" stroke="var(--panel)" stroke-width="2"/>'
+  const note=(stop?'Путь закрыт':'Полный круг')+' · шагов '+(route.length-1)
+  svg.setAttribute('aria-label',card.querySelector('h2').textContent+'. '+note)
+  card.querySelector('output').textContent=note
+}
+function show() {
+  const actual=measured[(crate.checked?'crate':'empty')+start.value+key.value]
+  const ring=start.value==='-2,0'?far:near, dir=key.value==='D'?1:-1
+  const idx=ring.findIndex(cell=>cell.join(',')===start.value)
+  const route=Array.from({length:ring.length+1},(_,i)=>ring[(idx+i*dir+ring.length)%ring.length])
+  const cut=crate.checked?route.findIndex(([x,y])=>x===1&&y===1):-1
+  draw(diagrams[0],actual)
+  draw(diagrams[1],cut<0?{route}:{route:route.slice(0,cut),stop:route[cut]})
+  document.getElementById("detail").textContent=crate.checked?
+    (ring===far?'У нынешнего маршрута диагональ задевает угол ящика. Внешнее кольцо проходит дальше.':'Ящик занимает клетку ближнего кольца. Для продолжения обхода нужно отступить или сменить направление.'):
+    (start.value==='-1,1'?'При старте по диагонали кот выходит из зоны ближнего удара уже первым шагом. На кольце он остаётся рядом.':'В текущем обходе кот срезает углы. В предложенном варианте он проходит каждую клетку выбранного кольца.')
+}
+document.querySelector("form").onchange=show
+window.addEventListener("resize",show)
+show()
+</script>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Святилище Эха · След на пепле</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#e5c28a;--frost:#91dfce;--line:#314346}
+body{margin:0 auto;width:min(1150px,94%);background:radial-gradient(ellipse at 75% 0,#173838,transparent 58%),#081116;color:#e9e7dc;font:15px/1.5 system-ui,sans-serif}
+header,nav,footer,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.controls{justify-content:space-between}
+header{margin:24px 0}
+h1{font:normal clamp(27px,3.8vw,42px) Georgia,serif;color:#f0d7a8;margin:4px 0 0}
+small{display:block;color:var(--gold);letter-spacing:.18em;font-size:11px;text-transform:uppercase}
+a{color:var(--frost);text-underline-offset:4px}
+button,.play{border:1px solid var(--line);border-radius:8px;color:#ece9d9;padding:7px 12px;cursor:pointer;background:#142327;font:inherit;text-decoration:none}
+button:hover,.play:hover,button[aria-pressed=true]{border-color:var(--gold);color:#ffdaa0;background:#322b21}
+.play{color:#0d241e;background:var(--frost);border-color:#bfefdf;font-weight:600}
+figure{margin:0;background:#0a1419;border:1px solid #536050;border-radius:12px;overflow:hidden}
+img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}
+figcaption{padding:14px 18px;border-top:1px solid var(--line);min-height:82px}
+b{color:#ffdaa0;margin-right:12px}
+nav{margin:16px 0}#frames{gap:7px}#frames button{font-size:13px}
+footer{padding:18px 0 30px;border-top:1px solid var(--line);margin-top:22px;font-size:13px;color:#b1bfbd}
+button:focus-visible,a:focus-visible{outline:2px solid #a8ffde;outline-offset:2px}
+</style>
+<header><a href="../../../../rhythm-hub/">Все стенды</a>
+<div><small>Святилище Эха &nbsp; / &nbsp; 15</small><h1>След на пепле</h1></div>
+<nav aria-label="Запуск игры"><a class="play" href="../../../">В сад</a><a href="../../../?mode=duel&amp;line=horizontal&amp;gap=3">На дорожку</a><a href="../../../?mode=duel&amp;arena=wide">На арену</a></nav>
+</header>
+<main>
+<figure><a id="full" target="_blank" rel="noopener"><img id="frame" width="1440" height="840"></a>
+<figcaption aria-live="polite"><b id="name"></b><span id="note"></span></figcaption></figure>
+<nav aria-label="Выбрать кадр" id="frames"></nav>
+<div class="controls"><div><button id="prev" aria-label="Предыдущий кадр">←</button> <button id="next" aria-label="Следующий кадр">→</button></div>
+<span id="count"></span><a href="../index.html">Все материалы</a><a href="../../../guide.html">Справочник</a><a href="../../../changes.html">Карта изменений</a></div>
+</main>
+<footer><span>Игровые кадры Chromium. Нажмите на изображение, чтобы открыть его в полном размере.</span>
+<a href="../v14/index.html">Предыдущая подборка</a></footer>
+<script>
+const shots = [["garden86","Дым в саду","Сиро на границе завесы. Дым скрывает соперника и предметы в занятых клетках."],["tracks86","Тропа к ручью","Лапки на песке и в воде показывают уже пройденный путь. Следы невидимого кота тоже остаются."],["bag86","Три бомбочки","Бросок можно выбрать в инвентаре или назначить на ячейку панели."],["aim86","Прицел","Подсветка совпадает с площадью завесы. Выбираем центр не дальше пяти клеток."],["puff86","Уход от погони","Завеса держится пять секунд. Снаружи можно видеть её край."],["aimD83","Прицел на арене","У каждого игрока своя ячейка и свой запас бомбочек."],["duel83","Потеря цели","Противник скрывается в дыму и пропадает из поля зрения Сиро."],["return83","Ветер","Когда дым рассеивается, клетки снова открываются для обзора."],["bounce82","Прямой отскок","Толчок лапой с сохранением стойки без переворота."],["rollA86","Две диагонали","Коты уходят вниз перед перекатом."],["rollB86","Перекат у земли","Лапы подобраны, корпус проходит низко над плитами."],["canopy87","Огонь в кроне","После взрыва у клёна вспыхивают небольшие языки пламени. Слышен треск."],["tree87","Листопад","Огонь расходится по ветвям. Рисунок коры сохраняет исходное разрешение."],["char87","Пепел","Обугленное дерево по-прежнему занимает клетку своего ствола."],["map86","Карта изменений","В мастерской можно сопоставить эксперименты с номерами задач или открыть исходный Markdown."]];
+let index=0;
+const byId=id=>document.getElementById(id);
+function show(n){
+  index=(n+shots.length)%shots.length;
+  const [file,name,note]=shots[index];
+  byId("frame").src=byId("full").href=file+".jpg";
+  byId("frame").alt=byId("name").textContent=name;
+  byId("note").textContent=note;
+  byId("count").textContent=(index+1)+" / "+shots.length;
+  Array.from(byId("frames").children).forEach((el,i)=>el.setAttribute("aria-pressed",i===index));
+  history.replaceState(null,"","#"+file);
+}
+shots.forEach(([,name],i)=>{
+  const button=document.createElement("button");
+  button.textContent=name;button.onclick=()=>show(i);
+  byId("frames").append(button);
+});
+byId("prev").onclick=()=>show(index-1);
+byId("next").onclick=()=>show(index+1);
+addEventListener("keydown",event=>{
+  if(event.key==="ArrowLeft")show(index-1);
+  if(event.key==="ArrowRight")show(index+1);
+});
+show(Math.max(0,shots.findIndex(([file])=>file===location.hash.slice(1))));
+</script></html>
