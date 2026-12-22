@@ -4,14 +4,16 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="./favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./map-load.css">
     <link rel="stylesheet" href="./style.css">
     <link rel="stylesheet" href="./shrine.css">
     <title>Covenant Fighters · Святилище Эха</title>
-  <script type="module" crossorigin src="./assets/index-DeAqb2o4.js"></script>
+  <script type="module" crossorigin src="./assets/index-DW51fIvy.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-YP0FEG5d.js">
+  <link rel="modulepreload" crossorigin href="./assets/MapLoad-BZNm_G0G.js">
   <link rel="modulepreload" crossorigin href="./assets/spells-Dt9ey_if.js">
   <link rel="modulepreload" crossorigin href="./assets/items-B3szS5sb.js">
-  <link rel="modulepreload" crossorigin href="./assets/knightManifest-CCgmhzo4.js">
+  <link rel="modulepreload" crossorigin href="./assets/knightManifest-DbpeCOdn.js">
   <link rel="modulepreload" crossorigin href="./assets/phaser-DCPYgxFc.js">
   <link rel="modulepreload" crossorigin href="./assets/TechniqueIcon-I41LdbIp.js">
   <link rel="stylesheet" crossorigin href="./assets/knightManifest-Bq8znwd5.css">
@@ -19,6 +21,16 @@
 </head>
 
 <body>
+  <div id="map-load" role="status" aria-live="polite">
+    <div>
+      <i aria-hidden="true"></i>
+      <small>Covenant Fighters</small>
+      <strong>Загрузка карты</strong>
+      <progress max="100" aria-label="Загружено ресурсов"></progress>
+      <span>Подготовка игры…</span>
+      <a href="">Загрузить заново</a>
+    </div>
+  </div>
   <div id="app">
     <div id="game-container"></div>
 
@@ -156,8 +168,8 @@
       <details id="guide"><summary aria-label="Управление" title="Управление">?</summary>
         <div><b>Управление</b>
           <p class="roam">Мышь задаёт взгляд вне фокуса. В фокусе кот смотрит на врага до приказа идти по земле или снятия фокуса. <span data-key="steps">WASD</span> — шаги относительно взгляда, <span data-key="back">S</span> — медленный отход. <span data-key="focus">R</span> — фокус на ближайшем враге, Shift + <span data-key="focus">R</span> — следующий видимый враг, <span data-key="left">A</span> и <span data-key="right">D</span> — обход по дуге.</p>
-          <p class="roam">Дважды нажми направление или удерживай Shift при шаге. Вперёд, назад и вбок — скачок на две клетки. По диагонали — перекат. Одна стрелка на клетке — шаг, две — прыжок или перекат. У стены манёвр прерывается.</p>
-          <p class="roam"><b data-key="weapon">U</b> меняет меч и копьё. <b data-key="A">Z</b> и ЛКМ по клетке или бойцу — подойти по красным следам и ударить. Выбранного союзника можно ударить один раз. Жёлтый контур показывает подготовку, заливка фиксирует удар. Красные клетки угрожают герою.</p>
+          <p class="roam">Дважды нажми направление или удерживай Shift при шаге. Вперёд, назад и вбок — скачок на две клетки по прямой. При фокусе только обычный боковой шаг идёт по дуге. По диагонали — перекат. Одна стрелка на клетке — шаг, две — прыжок или перекат. У стены манёвр прерывается.</p>
+          <p class="roam"><b data-key="weapon">U</b> переключает меч, копьё и подобранные когти. <b data-key="A">Z</b> и ЛКМ по клетке или бойцу — подойти по красным следам и ударить. Выбранного союзника можно ударить один раз. Жёлтый контур показывает подготовку, заливка фиксирует удар. Красные клетки угрожают герою.</p>
           <p class="roam"><b data-key="level">Y</b> меняет высоту удара и защиты. В подготовке это финт с новой затратой времени. <b data-key="guard">G</b> закрывает передний сектор на 0,4 с. Сзади блок не работает. После блока оружие атакующего готовится на 0,15 с позже. Скрещённые клинки справа от здоровья означают бой. Кольцо вокруг них показывает задержку.</p>
           <p class="roam">Подведи мышь к краю экрана или веди по миникарте с зажатой ЛКМ. <span data-key="home">Home</span> возвращает к герою. Зелёная галочка — свободно, янтарная стрелка — нужен обход, крест — занято.</p>
           <p class="roam">ЛКМ по земле — идти по следам. ЛКМ по врагу — атаковать. Щит курсора означает удержание позиции, красная метка — остановку. Выбери приём на панели и укажи цель. ПКМ или Esc — отмена.</p>

@@ -1,0 +1,39 @@
+#map-load {
+  position:fixed;inset:0;z-index:2147483647;
+  display:grid;place-items:center;
+  text-align:center;
+  background:radial-gradient(ellipse at 50% 40%,#203f40,#0e2028 48%,#071118);
+  color:#ffe4ae;
+  font:16px/1.5 Georgia,serif;
+}
+#map-load > div {width:min(310px,82vw);display:grid;justify-items:center;gap:8px}
+#map-load i {
+  position:relative;width:52px;height:52px;margin:12px 0 25px;
+  transform:rotate(45deg);border:1px solid #9c8156;
+  box-shadow:inset 0 0 0 5px #142932,inset 0 0 0 6px #cbac74,0 0 26px #6ac1a532;
+}
+#map-load i::before,#map-load i::after {content:"";position:absolute}
+#map-load i::before {
+  inset:13px;border:1px solid #bcffeb;
+  background:linear-gradient(135deg,#d4fff4,#73ddc0 49%,#299a8e 50%,#124f57);
+  box-shadow:0 0 17px #68e1be99;
+}
+#map-load i::after {inset:-12px;border:2px solid transparent;border-top-color:#ffe2a5;border-bottom-color:#ffe2a5;border-radius:50%;animation:load-orbit 2.8s linear infinite}
+#map-load small {color:#ace5d7;letter-spacing:.3em;text-transform:uppercase;font:600 11px system-ui}
+#map-load strong {font:600 clamp(23px,5vw,30px) Georgia,serif}
+#map-load progress {
+  appearance:none;border:1px solid #9a805d;box-sizing:border-box;
+  width:100%;height:9px;margin:14px 0 4px;padding:1px;border-radius:2px;background:#081619;
+  accent-color:#80dac2;
+}
+#map-load progress::-webkit-progress-bar {background:#081619}
+#map-load progress::-webkit-progress-value {background:linear-gradient(90deg,#339789,#a9f5d6)}
+#map-load progress::-moz-progress-bar {background:#80dac2}
+#map-load span {font:14px system-ui;color:#c5d9d7;font-variant-numeric:tabular-nums}
+#map-load a {color:#ffe2a5;padding:8px;animation:load-retry 15s steps(1,end) both}
+#map-load[data-error] a {animation:none}
+#map-load[data-error] progress {visibility:hidden}
+#map-load[data-error] i::after {animation:none}
+@keyframes load-orbit {to{transform:rotate(360deg)}}
+@keyframes load-retry {from{visibility:hidden}to{visibility:visible}}
+@media(prefers-reduced-motion:reduce){#map-load i::after{animation:none}}

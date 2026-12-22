@@ -1,5 +1,21 @@
 [
   {
+    "name": "strikeclawsHigh",
+    "kind": "cats",
+    "file": "cats/v8/2026-12-22T16-48-15-437Z-strikeclawsHigh.png",
+    "version": 8,
+    "stamp": "2026-12-22T16:48:15.437Z",
+    "sha256": "99f61fa048ecb1e527ca00e7db5d1cc7b6b9b9b11c1f9c3e9440aad0d1debbe6"
+  },
+  {
+    "name": "turnclawsHigh",
+    "kind": "cats",
+    "file": "cats/v8/2026-12-22T16-46-31-352Z-turnclawsHigh.png",
+    "version": 8,
+    "stamp": "2026-12-22T16:46:31.352Z",
+    "sha256": "cf7891e6b1303ca90981b3bbb0bf8dfe734ee0cd75082de993dc9e3d410787fd"
+  },
+  {
     "name": "yariThrust",
     "kind": "cats",
     "file": "cats/v7/2026-12-18T21-12-31-004Z-yariThrust.png",
