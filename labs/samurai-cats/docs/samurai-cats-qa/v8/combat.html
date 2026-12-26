@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Святилище Эха · Спарринг и стихии</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1100px,94%);background:#091217;color:#ffe7bd;font:16px/1.5 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin:26px 0 18px;justify-content:space-between}
+h1{font:normal clamp(27px,4vw,36px) Georgia,serif;margin:0}
+a{color:#8addc6;text-underline-offset:4px} header a+ a{margin-left:18px}
+nav{gap:6px;border-bottom:1px solid #735836}
+button{color:#ffe7bd;background:none;padding:9px 14px;border:0;border-bottom:3px solid transparent;cursor:pointer;font:inherit}
+button:hover{background:#1b292e}button[aria-pressed=true]{color:white;border-color:#ffc781;background:#352a20}
+figure{margin:16px 0}
+#frame{height:min(56vw,59vh,632px);display:block;background:radial-gradient(ellipse,#203236,#080f14)}
+img{display:block;width:100%;height:100%;object-fit:contain}
+figcaption{max-width:75ch;color:#efe6d5;margin-top:16px;min-height:3em}
+footer{padding:12px 0 22px;font-size:14px;color:#b6c8c8}
+audio{height:36px;width:min(270px,100%)}footer a{margin-left:auto}
+@media(max-width:600px){header{margin:12px 0}button{padding:6px 9px}footer a{margin-left:0}nav{gap:3px}}
+</style>
+<header><a href="../../../../rhythm-hub/">Все стенды</a><h1>Святилище Эха</h1><div><a href="../../../">В сад</a><a href="../../../?spar=spear">К спаррингу →</a></div></header>
+<nav aria-label="Сценарии"></nav>
+<figure><a id="frame" href="feint.gif"><img alt="" src="feint.gif"></a><figcaption aria-live="polite"></figcaption></figure>
+<footer>Три шага по воде <audio src="water.wav" controls preload="metadata"></audio><a id="original" href="feint.gif">Открыть в полном размере</a></footer>
+<script>
+const frames = [
+  ["feint.gif","Финт","R берёт цель в фокус. После скачка Shift + W кот замахивается сверху. Пока копейщик готовит верхний блок, Y переводит удар вниз. В этой записи удар сдвинулся с 2,2 до 3,0 с. Кадры из игры показаны с замедлением."],
+  ["guard.jpg","Защита","Красный контур показывает выпад копья. Голубая дуга показывает защиту кота. Нажмите Y для выбора высоты и G для блока. Окно защиты спереди длится 400 мс."],
+  ["fire.jpg","Огонь","Огненная стена попала на клён и сосну у ручья. Переключитесь на следующий кадр, чтобы увидеть тот же участок после пожара."],
+  ["ash.jpg","После пожара","Огонь погас. На суше осталась гарь. Обгоревшие деревья стоят на прежних местах и занимают все прежние клетки. Через их основание пройти по-прежнему нельзя."],
+  ["river.jpg","Ручей","Когда Сиро ступает в воду, по поверхности расходятся круги и слышен всплеск. Ниже можно послушать три варианта без фонового звука."],
+  ["crystals.jpg","Кристаллы","Слева направо — огонь, вода, воздух, земля и яд. На этом кадре все пять защит действуют одновременно. Розовый нимб благословения остаётся под полоской здоровья."]
+];
+const nav=document.querySelector("nav"), img=document.querySelector("img");
+function show(i){
+  const [file,name,caption]=frames[i];
+  for(const [j,button] of Array.from(nav.children).entries()) button.setAttribute("aria-pressed",j===i);
+  img.alt=name;
+  img.src=document.getElementById("frame").href=document.getElementById("original").href=file;
+  document.querySelector("figcaption").textContent=caption;
+}
+frames.forEach((f,i)=>{
+  const button=document.createElement("button");
+  button.textContent=f[1];
+  button.onclick=()=>show(i);
+  nav.append(button);
+});
+show(matchMedia("(prefers-reduced-motion: reduce)").matches?1:0);
+</script>
+</html>

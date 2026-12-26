@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Святилище Эха · Проверка арены и сада</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--sand:#f2d297;--mint:#94e6d3;--line:#36434a}
+body{margin:0 auto;width:min(1140px,94%);background:radial-gradient(ellipse at 68% 0,#1b3532,transparent 58%),#081116;color:#eee9db;font:15px/1.5 system-ui,sans-serif}
+header,nav,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin:22px 0 17px;justify-content:space-between}
+h1,h2{color:var(--sand);font:normal clamp(25px,3vw,34px) Georgia,serif;margin:0}
+h2{font-size:21px}
+small{font-size:11px;letter-spacing:.18em;color:#9badad;text-transform:uppercase}
+a{color:var(--mint);text-underline-offset:4px}header a+a{margin-left:18px}
+nav{gap:4px;margin-top:22px;border-bottom:1px solid #735836}
+button{color:#ffe7bd;background:none;padding:7px 10px;border:0;border-bottom:2px solid transparent;cursor:pointer;font:inherit}
+button:hover{background:#203439}button[aria-pressed=true]{color:white;border-color:#ffc781;background:#352a20}
+section{padding:14px 18px;background:#0e1c20d9;border:1px solid var(--line);border-radius:8px}
+.row{justify-content:space-between;gap:6px}
+#versions{font-size:14px}
+#listen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+#listen button{padding:9px 13px;border:1px solid #405155;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;gap:1px 12px;align-items:center;text-align:left;border-radius:4px}
+#listen button[aria-pressed=true]{border-color:var(--mint);background:#193433}
+#listen span{grid-row:1/3;grid-column:1;color:var(--mint);font-size:20px;min-width:1em}
+#listen em{color:#abbdbd;font:13px/1.4 system-ui;grid-row:2;grid-column:2}
+#listen svg{width:88px;height:30px;grid-row:1/3;grid-column:3;color:var(--mint)}
+#listen button:nth-child(2) svg{color:#ecc888}#listen button:nth-child(3) svg{color:#afbbca}
+#listen b{font-weight:550}
+figure{margin:12px 0}
+#frame{height:min(53vw,52vh,618px);display:block;background:radial-gradient(ellipse,#203236,#080f14)}
+img{display:block;width:100%;height:100%;object-fit:contain}
+figcaption{max-width:85ch;color:#efe6d5;margin-top:10px;min-height:3em}
+footer{padding:12px 0 22px;font-size:14px;color:#b6c8c8}
+footer a:last-child{margin-left:auto}
+@media(max-width:880px){#listen svg{display:none}#listen button{grid-template-columns:auto 1fr;padding:6px 9px}}
+@media(max-width:640px){header{margin:12px 0}button{padding:6px 9px}nav{gap:3px}#listen{grid-template-columns:1fr;gap:5px}#listen svg{display:block}section{padding:10px}#frame{height:55vw}}
+</style>
+<style>
+header a+a{margin-left:4px}header div:last-child{display:flex;flex-wrap:wrap;gap:14px}
+h1{margin-top:5px}p{margin:8px 0 12px}section{margin:22px 0}article{display:flex;flex-wrap:wrap;gap:14px}article section{flex:1;min-width:min(100%,302px);margin:0}
+figure{margin:0;background:#03090d;border:1px solid #443e34;border-radius:8px;overflow:hidden}figure img{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain}figcaption{background:#102226;padding:13px 20px}
+nav button{font-size:14px}#slides{margin:18px 0 12px}kbd{font:13px ui-monospace,monospace;background:#2c3537;color:#ffe2af;border:1px solid #646152;border-radius:4px;padding:.13em .32em;white-space:nowrap}strong,th{color:var(--sand)}table{width:100%;border-collapse:collapse;text-align:left}th,td{font-weight:normal;border-bottom:1px solid #314448;padding:9px 5px;vertical-align:top}audio{display:block;width:100%;height:38px;margin:12px 0}details{border-top:1px solid var(--line);padding:11px 0}summary{cursor:pointer;color:var(--mint)}summary:hover{text-decoration:underline}details p{max-width:90ch}footer{margin:25px 0 44px}#links{display:flex;gap:18px;flex-wrap:wrap}a{text-decoration-thickness:1px}
+.axes,.pointer-samples,.pointer-samples span{display:flex;align-items:center;flex-wrap:wrap;gap:14px}.axes{margin-top:16px}.axes a,.pointer-samples span{padding:7px 12px;border:1px solid #48584f;border-radius:6px;background:#162b2a;text-decoration:none}.axes a:hover{color:#ffe3a2;border-color:#967943}.pointer-samples img{width:36px;height:36px}.pointer-samples span:first-child{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%0A%20%20%20%20%3Cg%20stroke%3D%22%2319172a%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%3E%3Cpath%20fill%3D%22%23fff3cd%22%20d%3D%22M12%2027C9%2024%207%2020%204%2017c-2-3%201-5%204-3l3%203L8%205c-.9-4%204-5%205-1l2%208q2-4%205-1%203-2%205%201%204-1%204%204l-1%206-3%206Z%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M15%2012l1%204m4-5%201%205m4-4v4%22%20stroke%3D%22%23996449%22%20fill%3D%22none%22%20stroke-width%3D%221.2%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M11%2025q8-2%2016%201l-1%207-14-1z%22%20fill%3D%22%234aab95%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M12%2027l14%201%22%20stroke%3D%22%23ffe49a%22%2F%3E%3Cpath%20d%3D%22M19%2025l4%204-4%204-4-4z%22%20fill%3D%22%23ff7855%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M10%205l2%208%22%20stroke%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 10 2,pointer}.pointer-samples span:last-child{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%0A%20%20%20%20%3Cg%20stroke%3D%22%2319172a%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%3E%3Cpath%20fill%3D%22%23ffdb83%22%20d%3D%22M8%2011l3-3%2022%2021-4%204Z%22%2F%3E%0A%20%20%20%20%3Cpath%20fill%3D%22%23945fcf%22%20d%3D%22M19%2023l4-4%208%208-4%204z%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M14%2018l4-4m6%2011%202-2%22%20stroke%3D%22%23fff4b8%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M8%201l2.8%204%205%20.4-2.6%204.3%201%205.1-5-1.6-4.9%202%20.3-5L1%207l5-1.3z%22%20fill%3D%22%23dda5ff%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M8.5%204L10%208l3%201-3.7%201-1%203-1-3-3-1%203-1z%22%20fill%3D%22white%22%20stroke%3D%22none%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M24%202l1.5%204L29%208l-3.5%201.4L24%2014l-1.6-4.6L19%208l3.4-2ZM7%2019l1.6%204%203.4%201.4-3.4%201.1L7%2030l-1.6-4.5L2%2024l3.4-1z%22%20fill%3D%22%23fff4b0%22%20stroke-width%3D%221.3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 8 8,pointer}
+</style>
+<body><header><a href="../../../../rhythm-hub/">Все стенды</a><div><small>Covenant Fighters　 /　 Проба 12</small><h1>Святилище Эха · четыре линии дуэли</h1></div>
+<div><a href="../../../?mode=duel&amp;p1Weapon=spear&amp;p1Level=low&amp;p1Facing=E&amp;p2Weapon=sword&amp;p2Level=high&amp;p2Facing=W&amp;p1X=8&amp;p2X=10&amp;y=10&amp;seed=123">Копьё против меча</a><a href="../../../?mode=duel&amp;arena=wide">Играть 7×7</a><a href="../../../?mode=duel&amp;fencing=1&amp;gap=1">Дорожка со стойками</a><a href="../../../?mode=duel">Обычная дуэль</a><a href="../../../">Сад</a></div></header>
+<nav id="slides" aria-label="Кадры из игры"></nav>
+<figure><a id="open" target="_blank" rel="noopener"><img id="frame" width="1440" height="840"></a><figcaption aria-live="polite"></figcaption></figure>
+<section><h2>Дорожка на двоих</h2><p class="axes"><a href="../../../?mode=duel&amp;line=horizontal&amp;gap=3&amp;p1Weapon=sword&amp;p1Level=low&amp;p2Weapon=spear&amp;p2Level=low">↔ Горизонталь</a><a href="../../../?mode=duel&amp;line=vertical&amp;gap=3&amp;p1Weapon=sword&amp;p1Level=low&amp;p2Weapon=spear&amp;p2Level=low">↕ Вертикаль</a><a href="../../../?mode=duel&amp;line=diagonal&amp;gap=3&amp;p1Weapon=sword&amp;p1Level=low&amp;p2Weapon=spear&amp;p2Level=low">↘ Диагональ</a><a href="../../../?mode=duel&amp;line=antidiagonal&amp;gap=3&amp;p1Weapon=sword&amp;p1Level=low&amp;p2Weapon=spear&amp;p2Level=low">↗ Обратная диагональ</a></p>
+<p>Выбери направление в верхнем меню между «Арена 7×7» и кнопкой фехтования. Смена направления начинает новую дуэль. В ссылке сохраняются экипировка и <kbd>gap</kbd>. Если раньше ты задал конкретные <kbd>p1X</kbd>, <kbd>p2X</kbd> и <kbd>y</kbd>, переключатель снимает ручную расстановку.</p>
+<p>По вертикали <kbd>A</kbd> и <kbd>←</kbd> передвигают прицел вверх, <kbd>D</kbd> и <kbd>→</kbd> вниз. На остальных линиях это движение влево и вправо. Горизонталь и вертикаль идут через углы клеток, поэтому шаг длиннее. Радиус обзора прежний. Для первого боя оставь две или три пустые клетки.</p>
+<p>Для одновременного каста нажмите <kbd>3</kbd> и <kbd>=</kbd>, затем <kbd>Z</kbd> и <kbd>&#92;</kbd>. Коты поднимут своё оружие и получат благословение. Сам выбор заклинания ещё не начинает замах.</p></section>
+<section><h2>Указатели</h2>
+<p class="pointer-samples"><span><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%0A%20%20%20%20%3Cg%20stroke%3D%22%2319172a%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%3E%3Cpath%20fill%3D%22%23fff3cd%22%20d%3D%22M12%2027C9%2024%207%2020%204%2017c-2-3%201-5%204-3l3%203L8%205c-.9-4%204-5%205-1l2%208q2-4%205-1%203-2%205%201%204-1%204%204l-1%206-3%206Z%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M15%2012l1%204m4-5%201%205m4-4v4%22%20stroke%3D%22%23996449%22%20fill%3D%22none%22%20stroke-width%3D%221.2%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M11%2025q8-2%2016%201l-1%207-14-1z%22%20fill%3D%22%234aab95%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M12%2027l14%201%22%20stroke%3D%22%23ffe49a%22%2F%3E%3Cpath%20d%3D%22M19%2025l4%204-4%204-4-4z%22%20fill%3D%22%23ff7855%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M10%205l2%208%22%20stroke%3D%22white%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="">Идти</span><span><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%0A%20%20%20%20%3Cg%20stroke%3D%22%2319172a%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%3E%3Cpath%20fill%3D%22%23ffdb83%22%20d%3D%22M8%2011l3-3%2022%2021-4%204Z%22%2F%3E%0A%20%20%20%20%3Cpath%20fill%3D%22%23945fcf%22%20d%3D%22M19%2023l4-4%208%208-4%204z%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M14%2018l4-4m6%2011%202-2%22%20stroke%3D%22%23fff4b8%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M8%201l2.8%204%205%20.4-2.6%204.3%201%205.1-5-1.6-4.9%202%20.3-5L1%207l5-1.3z%22%20fill%3D%22%23dda5ff%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M8.5%204L10%208l3%201-3.7%201-1%203-1-3-3-1%203-1z%22%20fill%3D%22white%22%20stroke%3D%22none%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M24%202l1.5%204L29%208l-3.5%201.4L24%2014l-1.6-4.6L19%208l3.4-2ZM7%2019l1.6%204%203.4%201.4-3.4%201.1L7%2030l-1.6-4.5L2%2024l3.4-1z%22%20fill%3D%22%23fff4b0%22%20stroke-width%3D%221.3%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="">Магия и телепорт</span></p>
+<p>В саду указывай клетку кончиком пальца или звездой палочки. В дуэли у каждого игрока свой клавиатурный прицел. Здесь показаны те же два изображения, которые загружает браузер для курсора.</p></section>
+<section><h2>Попробовать новую магию</h2>
+<p>Правой кнопкой мыши открой ячейку и замени её на «Огненный шар» или «Ядовитый туман». В саду можно добавить ячейку через «+». Нажми на заклинание и укажи клетку. В дуэли оба игрока могут сделать это одновременно.</p>
+<p>В бою на дорожке двигай прицел Сиро клавишами <kbd>A</kbd> и <kbd>D</kbd>, Куро — <kbd>←</kbd> и <kbd>→</kbd>. На арене используй <kbd>WASD</kbd> и стрелки. Подтверждение и отмена у Сиро на <kbd>Z</kbd> и <kbd>X</kbd>, у Куро на <kbd>&#92;</kbd> и <kbd>]</kbd>. Переназначенные кнопки показаны прямо над панелями.</p>
+<p>Для повтора боя на <a href="../../../?mode=duel&amp;arena=wide">арене 7×7</a> замени первую ячейку Сиро на шар, первую Куро на туман. Нажми <kbd>1</kbd> и <kbd>7</kbd>, сделай по одному шагу прицелом к центру через <kbd>D</kbd> и <kbd>←</kbd>. Подтверди обе цели. Огонь убирает только задетые клетки тумана. Стена огня тоже поджигает яд.</p>
+<details><summary>Послушать исходные записи</summary>
+<p>В самой игре громкость зависит от настроек. Перед воспроизведением проверь уровень наушников.</p>
+<p>Огненный шар</p><audio controls preload="metadata" aria-label="Огненный шар" src="../../../assets/shrine/audio/fireball.wav"></audio>
+<p>Ядовитый туман</p><audio controls preload="metadata" aria-label="Ядовитый туман" src="../../../assets/shrine/audio/poison.wav"></audio>
+<p>Взрыв</p><audio controls preload="metadata" aria-label="Взрыв" src="../../../assets/shrine/audio/explosion.wav"></audio>
+</details></section>
+<section><h2>Столкновение телепортов</h2>
+<p>На <a href="../../../?mode=duel&amp;gap=1&amp;seed=123">короткой дорожке</a> между котами одна свободная клетка. Сиро выбирает свиток <kbd>T</kbd>, Куро — <kbd>P</kbd>. Затем нажмите вместе <kbd>Z</kbd> и <kbd>&#92;</kbd>. Если оба переноса исполняются на одном тике, каждый теряет треть оставшегося здоровья с округлением вниз. Срабатывает один разряд. Для спора за шаг начните с той же позиции и одновременно нажмите <kbd>A</kbd> и <kbd>;</kbd>.</p>
+<audio controls preload="metadata" aria-label="Гром" src="thunder.wav"></audio>
+<p>Гром записан из игрового генератора до настройки громкости. Кадры «Молния» и «После удара» сняты на арене 7×7, в точке (7, 13).</p>
+<details><summary>Как настроить старт через URL</summary>
+<p><a href="../../../?mode=duel&amp;p1X=11&amp;p2X=8&amp;y=10&amp;p1Weapon=sword&amp;p2Weapon=spear&amp;p2Level=low">Сменить стороны</a> · <a href="../../../?mode=duel&amp;p1X=8&amp;p2X=9&amp;y=10&amp;p1Facing=W&amp;p2Facing=E">Спиной к спине</a> · <a href="../../../?mode=duel&amp;gap=1&amp;p1Hp=101&amp;p2Hp=14&amp;seed=123">Проверить урон со 101 и 14 HP</a></p>
+<p>Префиксы <kbd>p1</kbd> и <kbd>p2</kbd> указывают бойца. Например, <kbd>p1Weapon=spear</kbd>, <kbd>p2Level=low</kbd> и <kbd>p2Facing=W</kbd>. Оружие выбирается между sword и spear, высота между high и low. Направления N, NE, E, SE, S, SW, W, NW относятся к сетке. Позиции <kbd>p1X</kbd>, <kbd>p2X</kbd> и общая строка <kbd>y</kbd> лежат в пределах 0–19. Между бойцами можно оставить от 0 до 8 пустых клеток. Без двух координат действует обычный gap от 1 до 8.</p>
+<p><kbd>fencing=1</kbd> открывает управление стойками. Ввод оружия или высоты также включает их, а <kbd>fencing=0</kbd> оставляет обычный режим. Одинаковый seed повторяет выбор при совпадении клетки, типа столкновения, пары и тика. Остальная случайность боя пока независима.</p></details></section>
+<section><h2>Проба на двоих</h2>
+<p>Стартовые клавиши можно менять. Движение зависит от того, куда смотрит кот. Если соперник виден, кот поворачивается к нему с обычной задержкой.</p>
+<table><thead><tr><th>Действие</th><th>Сиро</th><th>Куро</th></tr></thead><tbody>
+<tr><td>Сблизиться / отступить</td><td>W / S</td><td>↑ / ↓</td></tr>
+<tr><td>Обойти по дуге</td><td>A / D</td><td>← / →</td></tr>
+<tr><td>Скачок или перекат по диагонали</td><td>Левый Shift + шаг</td><td>Правый Shift + шаг</td></tr>
+<tr><td>Сменить оружие</td><td>6</td><td>H</td></tr>
+<tr><td>Удар / блок</td><td>Пробел / E</td><td>J / K</td></tr>
+<tr><td>Верх, низ и финт</td><td>C</td><td>M</td></tr>
+<tr><td>Тьма, затем на себя / на цель</td><td>5, затем Z / X</td><td>O, затем &#92; / ]</td></tr>
+</tbody></table>
+<p>Для пробы финта со старта возьми копьё, дай рукам освободиться, ударь и нажми высоту, пока на кнопке написано «Финт». Новая подготовка занимает руки ещё на 150 мс. После фиксации поменять удар уже нельзя. Автоудар финта не даёт.</p>
+<p>При смене приёма открой <kbd>ПКМ</kbd> по ячейке. Выбери стихию или «Клавиша». Для движения и боевых кнопок открой значок клавиатуры. Сменить клавишу можно и через <kbd>Ctrl</kbd> + клик по приёму. Профили хранятся в этом браузере.</p>
+</section>
+<article>
+<section><h2>Звон блока</h2><audio controls preload="metadata" src="guard.wav"></audio><p>Образец игрового сигнала без игрового микшера. Звон сопровождает контакт. Поднять щит в пустоту можно бесшумно.</p><a href="../v11/index.html">Сравнить шаги по траве, песку и пеплу</a></section>
+<section><h2>Что теряет атакующий</h2><p>Успешный блок отодвигает готовность оружия на 150 мс. Если времени до следующего удара хватает, сам момент удара прежний. При цикле 700 мс с двумя фазами в контрольной паре ближайший удар сместился с 1750 до 2450 мс. При 800 мс он остался на 1800 мс.</p></section>
+</article>
+<section><h2>Сверка обсуждённых изменений</h2>
+<details open><summary>Чем различаются режимы</summary><p>В саду два противника и союзник. R включает фокус, Shift + R меняет цель. В обычной дуэли остаётся линейное сближение, A и «;», с автоударами без финта. На дорожке со стойками у Сиро клавиши 6, C, D и S, у Куро H, M, K и J. Для обхода, перекатов и финтов вдвоём выбирай 7×7. Режимы используют общий экран. Обзор для выбора цели симуляция проверяет отдельно у каждого.</p></details>
+<details><summary>Перемещение, фокус и границы</summary><p>Сад. Движение мышью ведёт к точке. Пока есть фокус, курсор не разворачивает кота. Приказ идти по земле снимает фокус. Направление дважды или Shift с шагом дают манёвр на две клетки. Путь проверяется на каждом шаге. В дуэли при споре за одну свободную клетку туда проходит один из бойцов. Второй делает короткий рывок на месте. Отступление медленнее прямого шага.</p><p>Дома и каменные стены закрывают углы. У арок, деревьев, скал и бойцов можно срезать угол. Между жёстким углом и бойцом либо срезаемым углом пройти можно. Основание занять нельзя. Янтарная стрелка означает обход. <a href="../v7/orbit.html">Ранний разбор обхода</a>.</p></details>
+<details><summary>Графика и карта</summary><p>Восемь направлений, шаги лапами, оружие в руках, стойки, индикаторы боя и здоровья. Благословение вращает розовый нимб, проклятие — костяной венок. Цветные кристаллы показывают стихии. Ускорение оставляет след. Сетка и режим оснований включаются сверху. Огонь перекрывает нижнюю часть силуэта, когда находится ближе к зрителю. Вода не загорается. На месте сгоревшего дерева сохраняется ствол. Листва уходит примерно за 3,2 с.</p><p>В саду карта 60×60. Края экрана и перетаскивание миникарты двигают камеру, Home возвращает к коту. Неоткрытая местность чёрная, изученная вне обзора затемнена. В дуэли камера показывает поле целиком. Высоты клеток остаются идеей. <a href="../v9/index.html">Огонь и деревья</a> · <a href="../v10/index.html">Следы и телепорт</a>.</p></details>
+<details><summary>Удар, защита и звук</summary><p>В саду Z с кликом прокладывает красные следы для разового удара, включая явно выбранного союзника. Обычный клик не бьёт союзника. U меняет оружие, Y высоту, G поднимает защиту на 400 мс. Активная защита требует совпадения высоты и переднего сектора. Сзади она не срабатывает. Скрещённые клинки обозначают бой, кольцо показывает задержку.</p><p>Удар копья пока использует звук меча. Направление и затухание по расстоянию запланированы в 055. Для оценки тембра и удобства клавиш нужна игра на своей клавиатуре и акустике.</p></details>
+</section>
+<footer id="links"><a href="../atlas/index.html">Атлас спрайтов с версиями</a><a href="../v8/combat.html">Первые боевые пробы</a><a href="../v11/index.html">Два противника в саду</a><a href="../../../?spar=spear">Спарринг с копьём</a></footer>
+<script>
+const frames = [
+["rise52","Каст","Подготовка благословения. Сиро поднимает клинок над головой. Куро разворачивает копьё остриём вверх. Под лапами собирается свет."],
+["release52","Выпуск","Момент исполнения. Оружие остаётся в лапах. На острие раскрывается вспышка."],
+["plant52","Возврат","После выпуска Куро опускает копьё. У меча и копья разные моменты возврата в стойку."],
+["horizontal52","↔","Горизонталь. Между котами три свободные клетки. Оба начинают с нижней стойки."],
+["vertical52","↕","Вертикаль. Сиро начинает сверху, Куро снизу. Повторный приказ дистанции ведёт к своей стартовой клетке."],
+["diagonal52","↘","Базовая линия идёт вниз вправо."],
+["antidiagonal52","↗","Вторая диагональ идёт вверх вправо. Сиро обращён к Куро."],
+["long52","Длинная линия","При gap=8 камера вмещает все десять клеток. Сиро не видит Куро издалека. Сближение открывает соперника."],
+["narrow52","Вертикаль на телефоне","Узкий экран 390×844. Для игры вдвоём нужна клавиатура."],
+["comet42","Огненный шар","Дорожка. Шар уже в пути, цель зафиксирована. Четыре ромба показывают зону будущего удара. Кот может уйти."],
+["aim42","Два прицела","Сиро направил шар в центр поля. Куро выбрал ту же клетку для яда. Кольца разных размеров видны и при совпадении целей."],
+["flight42","Полёт","Прошло 550 мс с начала боя. Шар ещё в пути. Оба кота уже потеряли по одному HP от тумана."],
+["burst42","Поджог","Через 900 мс у Куро 282 HP. Он получил три тика яда, 36 урона от шара и ещё 12 от воспламенения."],
+["poison42","Остаток тумана","После взрыва остались пять из девяти клеток. Они продолжают действовать до исходного срока."],
+["vamp42","Вампиризм","После реального урона кровь поднимается от Куро и перелетает к Сиро. Полное здоровье заклинателя не мешает видеть эффект."],
+["woodAim44","Прицел в саду","Сиро выбрал клетку (23, 26) у воды. Оранжевый контур показывает квадрат удара."],
+["wood44","У воды","Момент попадания. На воде виден всплеск. Горят ящики и соседнее дерево."],
+["ash44","После пожара","Обугленное дерево и ящики сохраняют свои основания. Вода не воспламенилась. Красный крест показывает, что на ящики встать нельзя."],
+
+["start20","Поединок","Сиро с копьём в нижней стойке и Куро с мечом в верхней. Позиции, направления, оружие и стойки заданы в URL."],
+["recoil20","Спорный шаг","Оба шагнули в центр дорожки. При seed 123 и запросах на первом тике движется Сиро, Куро отшатывается обратно."],
+["bolt20","Молния","Два свитка ведут в одну свободную клетку. Куро перенесён, Сиро остаётся. У каждого 222 из 333 HP."],
+["scars20","После удара","Под ногами на краю арены остался пепел. Вода сохранилась. Свитки потрачены обоими."],
+["court19","Арена","7×7. Бирюзовые ромбы помогают Сиро обходить соперника. Янтарные относятся к Куро."],
+["roll19b","Перекаты","Оба кота выполняют перекат одновременно. Направления задавались независимо."],
+["guard18","Блок","Дорожка со стойками. Низкий удар встречает низкий блок. При контакте щит вспыхивает золотым."],
+["slots19","ПКМ","В дуэли открывается список её приёмов. Внизу находятся пять защит стихий."],
+["keys19","Клавиши","Выбор управления, целей и приёмов каждого игрока. Стрелки настраиваются отдельно."],
+["gems19","Защиты","Сиро наложил защиту огня, Куро — воды. Кристаллы расположены выше здоровья."],
+["shapes19","Прицел","Сад. Крест из пяти клеток задаёт фактическую область заклинания."],
+["cloud19","Тьма в саду","Тьма накрывает выбранные клетки на восемь секунд. Внутри обзор сокращается на четыре клетки."],
+["mist19","Тьма в дуэли","Выбор цели привязывает заклинание к клетке в момент команды. Можно выйти из-под облака."],
+["mobile19","Узкий экран","Проверка расположения панелей при 390 × 844. Для игры вдвоём нужна клавиатура."]
+];
+const image = document.querySelector('#frame'), nav = document.querySelector('nav');
+frames.forEach(([file,label,description],i)=>{
+ const tab=document.createElement('button');nav.append(tab);tab.textContent=label;
+ tab.onclick=()=>{for(const t of nav.children)t.setAttribute('aria-pressed',String(t===tab));
+ image.alt=description; image.src=file+'.jpg';document.querySelector('#open').href=image.src;
+ document.querySelector('figcaption').textContent=description};
+ if(!i) tab.click();
+});
+</script></body></html>

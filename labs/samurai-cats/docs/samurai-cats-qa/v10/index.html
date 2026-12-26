@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Святилище Эха · Берег ручья</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1100px,94%);background:#091217;color:#ffe7bd;font:16px/1.5 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin:26px 0 18px;justify-content:space-between}
+h1{font:normal clamp(27px,4vw,36px) Georgia,serif;margin:0}
+a{color:#8addc6;text-underline-offset:4px} header a+ a{margin-left:18px}
+nav{gap:6px;border-bottom:1px solid #735836}
+button{color:#ffe7bd;background:none;padding:8px 11px;border:0;border-bottom:3px solid transparent;cursor:pointer;font:inherit}
+button:hover{background:#1b292e}button[aria-pressed=true]{color:white;border-color:#ffc781;background:#352a20}
+figure{margin:16px 0}
+#frame{height:min(56vw,59vh,632px);display:block;background:radial-gradient(ellipse,#203236,#080f14)}
+img{display:block;width:100%;height:100%;object-fit:contain}
+figcaption{max-width:75ch;color:#efe6d5;margin-top:16px;min-height:3em}
+footer{padding:12px 0 22px;font-size:14px;color:#b6c8c8}
+audio{height:36px;width:min(270px,100%)}footer a{margin-left:auto}
+@media(max-width:600px){header{margin:12px 0}button{padding:6px 9px}footer a{margin-left:0}nav{gap:3px}}
+#frame {height:min(53vw,50vh,520px)}
+h2{font:normal 20px Georgia,serif;color:#ecc899;margin:0 6px 0 0}
+#pointer, #sound{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#pointer{margin:0 0 13px;border-top:1px solid #53605a;padding-top:12px}
+#pointer span{display:inline-flex;align-items:center;gap:3px;color:#cddacf}
+#pointer img{width:37px;height:37px}
+#sound button{border:1px solid #53605a;border-radius:4px;padding:4px 10px}
+#sound button[aria-pressed=true]{border-color:#f6cb90;background:#422f1e}
+#sound button:hover{border-color:#94d9d4}
+figcaption{max-width:96ch;margin-top:8px}audio{height:31px}
+@media(max-width:600px){h2{width:100%}#pointer,#sound{gap:7px}footer{margin-top:12px}}
+</style>
+<header><a href="../../../../rhythm-hub/">Все стенды</a><h1>Берег ручья</h1><div><a href="../atlas/index.html">Спрайты</a><a href="../../../">В сад</a><a href="../../../?spar=spear">К спаррингу →</a></div></header>
+<nav aria-label="Сценарии"></nav>
+<figure><a id="frame" href="route.jpg"><img alt="" src="route.jpg"></a><figcaption aria-live="polite"></figcaption></figure>
+<div id="pointer"><h2>Курсоры</h2><span data-pointer="MOVE"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%0A%20%20%20%20%3Cg%20stroke%3D%22%23121a20%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%20fill%3D%22%23ffefc5%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M2%202l6%2019%203-8%209-4z%22%2F%3E%3Cpath%20stroke%3D%22none%22%20fill%3D%22%23fffdf3%22%20d%3D%22M4%204l5%208%206-3z%22%2F%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22%239cf9d7%22%20transform%3D%22rotate(-28%2022%2022)%22%3E%0A%20%20%20%20%3Cellipse%20cx%3D%2222%22%20cy%3D%2227%22%20rx%3D%226.4%22%20ry%3D%225%22%2F%3E%0A%20%20%20%20%3Cellipse%20cx%3D%2214%22%20cy%3D%2221%22%20rx%3D%222.45%22%20ry%3D%223.3%22%2F%3E%3Cellipse%20cx%3D%2230%22%20cy%3D%2221%22%20rx%3D%222.45%22%20ry%3D%223.3%22%2F%3E%0A%20%20%20%20%3Cellipse%20cx%3D%2219%22%20cy%3D%2217%22%20rx%3D%222.5%22%20ry%3D%223.6%22%2F%3E%3Cellipse%20cx%3D%2225%22%20cy%3D%2217%22%20rx%3D%222.5%22%20ry%3D%223.6%22%2F%3E%3C%2Fg%3E%0A%20%20%20%20%3C%2Fg%3E%3C%2Fsvg%3E">Идти</span><span data-pointer="A"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%0A%20%20%20%20%3Cg%20stroke%3D%22%23121a20%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%20fill%3D%22%23ffefc5%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M2%202l6%2019%203-8%209-4z%22%2F%3E%3Cpath%20stroke%3D%22none%22%20fill%3D%22%23fffdf3%22%20d%3D%22M4%204l5%208%206-3z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23ff9262%22%20d%3D%22M12%2030l4%204%206-8%204%203%202-3-3-4%208-8%201-7-7%203-7%209-4-3-2%202%204%205z%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M22%2022l10-12-9%2013z%22%20fill%3D%22%23fff%22%20stroke%3D%22none%22%2F%3E%0A%20%20%20%20%3C%2Fg%3E%3C%2Fsvg%3E">Атаковать</span><span data-pointer="H"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%0A%20%20%20%20%3Cg%20stroke%3D%22%23121a20%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%20fill%3D%22%23ffefc5%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M2%202l6%2019%203-8%209-4z%22%2F%3E%3Cpath%20stroke%3D%22none%22%20fill%3D%22%23fffdf3%22%20d%3D%22M4%204l5%208%206-3z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23ffcf75%22%20d%3D%22M12%2016l11-5%2011%205q0%2013-11%2018-11-5-11-18z%22%2F%3E%0A%20%20%20%20%3Cpath%20fill%3D%22%2357412a%22%20d%3D%22M23%2015l7%203q0%208-7%2012z%22%2F%3E%0A%20%20%20%20%3C%2Fg%3E%3C%2Fsvg%3E">Держать</span><span data-pointer="S"><img alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%0A%20%20%20%20%3Cg%20stroke%3D%22%23121a20%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%20fill%3D%22%23ffefc5%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M2%202l6%2019%203-8%209-4z%22%2F%3E%3Cpath%20stroke%3D%22none%22%20fill%3D%22%23fffdf3%22%20d%3D%22M4%204l5%208%206-3z%22%2F%3E%0A%20%20%20%20%20%20%3Cpath%20fill%3D%22%23ef614b%22%20d%3D%22M18%2013h10l6%206v9l-6%206H18l-6-6v-9z%22%2F%3E%0A%20%20%20%20%3Cpath%20fill%3D%22%23fff3d4%22%20d%3D%22M18%2019h10v9H18z%22%2F%3E%0A%20%20%20%20%3C%2Fg%3E%3C%2Fsvg%3E">Стоп</span></div>
+<div id="sound"><h2>Шаги</h2><button data-clip="grass" aria-pressed="true">▷ Трава</button><button data-clip="path" aria-pressed="false">▷ Песок</button><button data-clip="slabs" aria-pressed="false">▷ Плиты</button><button data-clip="ash" aria-pressed="false">▷ Пепел</button><button data-clip="water" aria-pressed="false">▷ Вода</button><audio src="grass.wav" controls preload="metadata"></audio></div>
+<footer>Кадры из игры в Chromium · Звуки без фона<a id="original" href="route.jpg">Открыть в полном размере</a></footer>
+<script>
+const frames = [
+  [
+    "route.jpg",
+    "Маршрут",
+    "Лапки чередуются и поворачивают по ходу движения. Кот идёт до цели по выбранному пути. Нажмите R, чтобы прервать маршрут и взять в фокус ближайшего видимого соперника."
+  ],
+  [
+    "preview.jpg",
+    "Перед огнём",
+    "На берегу ручья видна область стены. Восемь зелёных клеток могут загореться. Две голубые клетки с волнами останутся свободны от огня."
+  ],
+  [
+    "shore.jpg",
+    "После каста",
+    "Тот же участок берега. Ствол и крона скрывают дальние языки пламени. Огонь на ближних клетках виден перед деревьями."
+  ],
+  [
+    "feet.jpg",
+    "В огне",
+    "Дальний ряд пламени остаётся за котом, ближний перекрывает лапы. Полоска здоровья остаётся сверху."
+  ],
+  [
+    "jump.gif",
+    "Телепорт",
+    "Вихрь сужается от ушей к лапам во время подготовки. После телепорта он поднимается из земли уже на новой клетке. Запись замедлена."
+  ]
+];
+const nav=document.querySelector("nav"), img=document.querySelector("img");
+function show(i){
+  const [file,name,caption]=frames[i];
+  for(const [j,button] of Array.from(nav.children).entries()) button.setAttribute("aria-pressed",j===i);
+  img.alt=name;
+  img.src=document.getElementById("frame").href=document.getElementById("original").href=file;
+  document.querySelector("figcaption").textContent=caption;
+}
+frames.forEach((f,i)=>{
+  const button=document.createElement("button");
+  button.textContent=f[1];
+  button.onclick=()=>show(i);
+  nav.append(button);
+});
+show(location.hash==="#teleport" && !matchMedia("(prefers-reduced-motion: reduce)").matches?4:0);
+const audio=document.querySelector("audio");
+document.querySelectorAll("[data-clip]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("[data-clip]").forEach(other=>other.setAttribute("aria-pressed",String(b===other)));
+  audio.src=b.dataset.clip+".wav";
+  audio.play().catch(()=>audio.controls=true);
+});
+document.querySelectorAll("[data-pointer]").forEach(el=>{el.style.cursor='url("'+el.querySelector("img").src+'") 2 2, pointer'});
+</script>
+</html>

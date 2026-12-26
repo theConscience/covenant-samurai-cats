@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Карта изменений · Святилище Эха</title>
+  <link rel="stylesheet" href="./field-guide.css">
+  <link rel="stylesheet" href="./changes.css">
+  <script type="module" crossorigin src="./assets/changes-bX7b7cjC.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+</head>
+<body>
+  <header>
+    <a href="./">Святилище Эха</a>
+    <nav><a href="./guide.html">Справочник</a><a href="./">В сад</a><a href="./?mode=duel&amp;arena=wide">На арену</a></nav>
+  </header>
+  <main>
+    <div class="intro" style="--art:url('./assets/shrine/garden.webp')">
+      <small>Карта изменений　 /　 Издание 16</small>
+      <h1></h1>
+      <p id="subtitle"></p>
+      <p id="deck"></p>
+    </div>
+    <div class="row">
+      <input type="search" aria-label="Поиск по тексту и номеру задачи" placeholder="Например, дым или 029">
+      <output aria-live="polite"></output>
+      <button id="raw" type="button" aria-pressed="false">Показать Markdown</button>
+      <a id="download" download="samurai-cats-roadmap.md">Скачать .md ↓</a>
+    </div>
+    <div id="spread">
+      <aside><small>Разделы</small><nav id="jump"></nav></aside>
+      <div id="sections"></div>
+    </div>
+    <pre hidden></pre>
+  </main>
+  <footer><a href="./guide.html">Справочник игры</a><a href="#">Наверх ↑</a></footer>
+</body>
+</html>

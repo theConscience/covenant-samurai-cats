@@ -4,14 +4,20 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="./favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./map-load.css">
     <link rel="stylesheet" href="./style.css">
     <link rel="stylesheet" href="./shrine.css">
     <title>Covenant Fighters · Святилище Эха</title>
-<link rel="stylesheet" href="./map-load.css">  <script type="module" crossorigin src="./assets/index-D_7hKfk5.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="./assets/phaser-B1Ls3KjI.js">
-  <link rel="modulepreload" crossorigin href="./assets/TechniqueIcon-DYalvEX4.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-DZKHsN8W.css">
+  <script type="module" crossorigin src="./assets/index-tD3XTjqz.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-YP0FEG5d.js">
+  <link rel="modulepreload" crossorigin href="./assets/MapLoad-Dzxelvcs.js">
+  <link rel="modulepreload" crossorigin href="./assets/spells-Dt9ey_if.js">
+  <link rel="modulepreload" crossorigin href="./assets/items-B3szS5sb.js">
+  <link rel="modulepreload" crossorigin href="./assets/knightManifest-DjR4Vu0z.js">
+  <link rel="modulepreload" crossorigin href="./assets/phaser-DCPYgxFc.js">
+  <link rel="modulepreload" crossorigin href="./assets/TechniqueIcon-I41LdbIp.js">
+  <link rel="stylesheet" crossorigin href="./assets/knightManifest-DBQ_-kTL.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-CUI3vBzD.css">
 </head>
 
 <body>
@@ -25,7 +31,6 @@
       <a href="">Загрузить заново</a>
     </div>
   </div>
-  
   <div id="app">
     <div id="game-container"></div>
 
@@ -139,6 +144,7 @@
     </div>
     <div id="trail" class="roam"><b data-key="steps">WASD</b> · шаги　 <span><b data-key="focus">R</b> · фокус</span><strong><b data-key="focus">R</b> · снять　 Shift + <b data-key="focus">R</b> · сменить цель</strong>　 <b data-key="home">Home</b> · к герою</div>
     <nav id="tools" aria-label="Режим и вид">
+      <a id="all-stands" href="../rhythm-hub/" title="Все стенды" aria-label="Все стенды"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></a>
       <a id="change-mode" href="?mode=duel">
         <svg viewBox="0 0 24 24"><path d="M4 20 20 4l1-1-.7 4L9 18M5 14l5 5M3 19l2 2M4 4l5 5m5 5 6 6M3 3l1 4 4 4m6 8 5-5m0 7 2-2"/></svg><span>Дуэль</span>
       </a>
@@ -150,9 +156,11 @@
         <option value="vertical">↕ Вертикаль</option>
       </select>
       <a class="duel" id="duel-fencing" href="?mode=duel&amp;fencing=1">Фехтование</a>
+      <button id="bot-settings" class="roam" title="Боты сада" aria-label="Боты сада" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 20v-3c0-6 10-6 10 0v3M5 8a4 4 0 1 1 8 0 4 4 0 1 1-8 0M15 5a3 3 0 0 1 0 6m1 2q5 0 5 7"/></svg></button>
       <button id="open-pack" type="button" aria-label="Инвентарь" aria-controls="satchel" aria-expanded="false" title="Инвентарь"><svg viewBox="0 0 24 24"><path d="M8 3h8l-2 5c8 7 9 13-2 13S2 15 10 8L8 3zm0 5h8"/><path d="m12 12 2 3-2 2-2-2z"/></svg></button>
       <a id="open-library" target="_blank" rel="noopener" href="./guide.html" aria-label="Справочник игры и галереи" title="Справочник игры и галереи"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M6 9h2m-2 4h2m8-4h2m-2 4h2"/></svg></a>
       <button id="bases-toggle" aria-pressed="false" title="Только основания · Ё" aria-label="Только основания объектов" aria-keyshortcuts="`"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></button>
+      <button id="steps-toggle" hidden aria-pressed="true" title="Подсветка шагов и прыжков" aria-label="Подсветка шагов и прыжков"><svg viewBox="0 0 24 24"><path d="M2 14l6-3 6 3-6 3zM10 9l6-3 6 3-6 3zM2 18l6 3 14-7"/></svg></button>
       <button id="grid-toggle" aria-pressed="false" title="Показать сетку" aria-label="Сетка"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/></svg></button>
       <button id="overview" aria-pressed="false" title="Вся карта · колесо меняет масштаб" aria-label="Обзор карты"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><path d="m8 12 4-4 4 4-4 4z"/></svg></button>
       <button id="keys-toggle" title="Назначить клавиши" aria-label="Назначить клавиши" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.5m3 0H9m3 0h.5m3 0h.5m3 0h.1M5 12h.5m3 0H9m3 0h.5m3 0h.5m3 0h.1M8 15h8"/></svg></button>
@@ -160,8 +168,8 @@
       <details id="guide"><summary aria-label="Управление" title="Управление">?</summary>
         <div><b>Управление</b>
           <p class="roam">Мышь задаёт взгляд вне фокуса. В фокусе кот смотрит на врага до приказа идти по земле или снятия фокуса. <span data-key="steps">WASD</span> — шаги относительно взгляда, <span data-key="back">S</span> — медленный отход. <span data-key="focus">R</span> — фокус на ближайшем враге, Shift + <span data-key="focus">R</span> — следующий видимый враг, <span data-key="left">A</span> и <span data-key="right">D</span> — обход по дуге.</p>
-          <p class="roam">Дважды нажми направление или удерживай Shift при шаге. Вперёд, назад и вбок — скачок на две клетки. По диагонали — перекат. Одна стрелка на клетке — шаг, две — прыжок или перекат. У стены манёвр прерывается.</p>
-          <p class="roam"><b data-key="weapon">U</b> меняет меч и копьё. <b data-key="A">Z</b> и ЛКМ по клетке или бойцу — подойти по красным следам и ударить. Выбранного союзника можно ударить один раз. Жёлтый контур показывает подготовку, заливка фиксирует удар. Красные клетки угрожают герою.</p>
+          <p class="roam">Дважды нажми направление или удерживай Shift при шаге. Вперёд, назад и вбок — скачок на две клетки по прямой. При фокусе только обычный боковой шаг идёт по дуге. По диагонали — перекат. Одна стрелка на клетке — шаг, две — прыжок или перекат. У стены манёвр прерывается.</p>
+          <p class="roam"><b data-key="weapon">U</b> переключает меч, копьё и подобранные когти. <b data-key="A">Z</b> и ЛКМ по клетке или бойцу — подойти по красным следам и ударить. Выбранного союзника можно ударить один раз. Жёлтый контур показывает подготовку, заливка фиксирует удар. Красные клетки угрожают герою.</p>
           <p class="roam"><b data-key="level">Y</b> меняет высоту удара и защиты. В подготовке это финт с новой затратой времени. <b data-key="guard">G</b> закрывает передний сектор на 0,4 с. Сзади блок не работает. После блока оружие атакующего готовится на 0,15 с позже. Скрещённые клинки справа от здоровья означают бой. Кольцо вокруг них показывает задержку.</p>
           <p class="roam">Подведи мышь к краю экрана или веди по миникарте с зажатой ЛКМ. <span data-key="home">Home</span> возвращает к герою. Зелёная галочка — свободно, янтарная стрелка — нужен обход, крест — занято.</p>
           <p class="roam">ЛКМ по земле — идти по следам. ЛКМ по врагу — атаковать. Щит курсора означает удержание позиции, красная метка — остановку. Выбери приём на панели и укажи цель. ПКМ или Esc — отмена.</p>
@@ -173,7 +181,7 @@
           <p class="duel">Блок на 0,4 с защищает спереди на выбранной высоте. После успешной защиты атакующий теряет 0,15 с готовности оружия.</p>
           <p class="duel">ПКМ по ячейке меняет приём или клавишу. ПКМ по стойке открывает её настройку. Для переназначения движения и целей открой клавиатуру вверху. Указаны стартовые клавиши.</p>
           <p>ПКМ по ячейке → «Огненный шар» или «Ядовитый туман». В саду выбери клетку мышью. Из подсвеченного квадрата 2×2 можно уйти до попадания шара (36 HP). Туман 3×3 снимает 1 HP каждые 150 мс в течение 6 секунд. Огонь взрывает задетую часть тумана (+12 HP урона).</p>
-          <p class="duel">Прицел шара и тумана появляется на видимом враге и остаётся на выбранной клетке. Если врага не видно, прицел появится на тебе. На дорожке двигай прицел Сиро клавишами A и D, Куро — ← и →. На арене используй WASD и стрелки по осям сетки. Шар и туман подтверждаются кнопкой «На противника» (Сиро X, Куро ]), отменяются кнопкой «На себя» (Z и &#92;). Если ты скрыт, прицел стартует на твоей исходной клетке и показывает только кольцо.</p>
+          <p class="duel">Прицел шара и тумана появляется на видимом враге и остаётся на выбранной клетке. Если врага не видно, прицел появится на тебе. На дорожке двигай прицел Сиро клавишами A и D, Куро — ← и →. На арене используй WASD и стрелки по осям сетки. Шар и туман подтверждай кнопкой «На противника» (Сиро X, Куро ]), отменяй кнопкой «На себя» (Z и &#92;). Для дымовой бомбочки и телепорта наоборот. Если ты скрыт, прицел стартует на твоей исходной клетке и показывает только кольцо.</p>
           <p>«Дымовая бомбочка» в инвентаре сада или через ПКМ по ячейке. Прицел как у шара. Три на игрока, бросок до 5 клеток. Дым скрывает квадрат 5×5 на 5 с. Внутри видишь только себя, можно выйти.</p>
           <p>Тьма на 8 с накрывает выбранную клетку и четыре соседние по стороне. Внутри облака обзор меньше на 4 клетки. Выход сразу возвращает обзор.</p>
           <p><span data-key="bases">Ё / `</span> или кнопка со слоями — скрыть предметы и показать занятые клетки. Красный ромб и серая стена закрывают угол. Между таким углом и золотой меткой или бойцом можно пройти по диагонали. Встать на занятое основание нельзя.</p>
